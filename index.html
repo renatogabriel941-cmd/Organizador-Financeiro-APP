@@ -254,11 +254,11 @@ function atualizarGrafico(){
   document.getElementById("semDados").style.display=labels.length?"none":"block";
   canvas.style.display=labels.length?"block":"none";
   if(meuGrafico) meuGrafico.destroy();
-  if(!labels.length){ document.getElementById("legenda").innerHTML=""; return; }
+  if(!labels.length){ document.getElementById("legenda")?.innerHTML=""; return; }
   meuGrafico=new Chart(canvas,{ type:"doughnut", data:{ labels:labels, datasets:[{ data:valores, backgroundColor:CORES, borderWidth:0 }] }, options:{ plugins:{ legend:{ display:false } }, cutout:"65%" } });
   let total=valores.reduce((a,b)=>a+b,0); let htmlLeg="";
   for(let i=0;i<labels.length;i++){ let pct=((valores[i]/total)*100).toFixed(0); htmlLeg += '<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+valores[i].toFixed(0)+' ('+pct+'%)</span>'; }
-  document.getElementById("legenda").innerHTML=htmlLeg;
+  document.getElementById("legenda")?.innerHTML=htmlLeg;
   verificarAlerta();
 }
 function render(){
