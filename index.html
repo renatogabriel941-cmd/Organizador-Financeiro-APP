@@ -225,16 +225,26 @@ async function perguntar(){
   let entradas = transacoes.filter(t=>t.tipo==="entrada").reduce((a,b)=>a+b.valor,0);
   let saidas = transacoes.filter(t=>t.tipo==="saida").reduce((a,b)=>a+b.valor,0);
   let prompt = "Você é um assistente financeiro pessoal brasileiro, simpático e direto. Responda em português, curta, no máximo 5 linhas, com emojis. Entradas R$ "+entradas+". Saídas R$ "+saidas+". Saldo R$ "+(entradas-saidas)+". Transações:\n"+resumo+"\n\nPergunta: "+pergunta;
-  const modelos = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-1.5-flash-8b"];
-  let textoFinal = "";
-  for(let modelo of modelos){
-    const pens = el("pensando"); if(pens) pens.innerText = "Tentando "+modelo+"...";
-    try{
-      const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent?key="+GEMINI_KEY, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] }) });
-      const data = await resp.json();
-      if(data?.candidates?.[0]?.content?.parts?.[0]?.text){ textoFinal = data.candidates[0].content.parts[0].text; break; }
-    }catch(e){}
-  }
+  const GROQ_KEY = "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";
+let textoFinal = "";
+try {
+  const pens = el("pensando");
+  if(pens) pens.innerText = "Llama pensando...";
+  const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + GROQ_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.3
+    })
+  });
+  const data = await resp.json();
+  if(data?.choices?.[0]?.message?.content) textoFinal = data.choices[0].message.content;
+} catch(e) {}
   textoFinal = (textoFinal||"").replace(/\*\*/g,"").replace(/\*/g,"");
   if(!textoFinal) textoFinal = "A IA tá lotada agora. Espera 30 seg e pergunta de novo!";
   const p = el("pensando"); if(p) p.remove();
