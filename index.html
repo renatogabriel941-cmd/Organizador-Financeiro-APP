@@ -76,6 +76,7 @@
     margin:10px 0; font-weight:bold; color:#856404;"></div>
     <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;
     margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
+    <div class="box"><h3>📊 Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94a3b8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
     <div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><input id="categoria" placeholder="Categoria - Ex: Alimentação"><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
     <div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
   </div>
