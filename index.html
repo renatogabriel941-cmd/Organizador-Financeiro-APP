@@ -225,7 +225,7 @@ async function perguntar(){
   let entradas = transacoes.filter(t=>t.tipo==="entrada").reduce((a,b)=>a+b.valor,0);
   let saidas = transacoes.filter(t=>t.tipo==="saida").reduce((a,b)=>a+b.valor,0);
   let prompt = "Você é um assistente financeiro pessoal brasileiro, simpático e direto. Responda em português, curta, no máximo 5 linhas, com emojis. Entradas R$ "+entradas+". Saídas R$ "+saidas+". Saldo R$ "+(entradas-saidas)+". Transações:\n"+resumo+"\n\nPergunta: "+pergunta;
-  const modelos = ["gemini-2.0-flash", "gemini-1.5-flash"];
+  const modelos = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-1.5-flash-8b"];
   let textoFinal = "";
   for(let modelo of modelos){
     const pens = el("pensando"); if(pens) pens.innerText = "Tentando "+modelo+"...";
