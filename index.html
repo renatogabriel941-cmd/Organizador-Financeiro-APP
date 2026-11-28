@@ -254,11 +254,11 @@ function atualizarGrafico(){
   document.getElementById("semDados").style.display=labels.length?"none":"block";
   canvas.style.display=labels.length?"block":"none";
   if(meuGrafico) meuGrafico.destroy();
-  if(!labels.length){ document.getElementById("legenda")?.innerHTML=""; return; }
+  const legEl=document.getElementById("legenda");if(legEl)legEl.innerHTML=""; }
   meuGrafico=new Chart(canvas,{ type:"doughnut", data:{ labels:labels, datasets:[{ data:valores, backgroundColor:CORES, borderWidth:0 }] }, options:{ plugins:{ legend:{ display:false } }, cutout:"65%" } });
   let total=valores.reduce((a,b)=>a+b,0); let htmlLeg="";
   for(let i=0;i<labels.length;i++){ let pct=((valores[i]/total)*100).toFixed(0); htmlLeg += '<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+valores[i].toFixed(0)+' ('+pct+'%)</span>'; }
-  document.getElementById("legenda")?.innerHTML=htmlLeg;
+  if(legEl)legEl.innerHTML+=`<div style="display:flex;gap:8px;flex-wrap:wrap">${legendaHTML}</div>`;
   verificarAlerta();
 }
 function render(){
@@ -268,7 +268,7 @@ function render(){
   document.getElementById("saidas").innerText="R$ "+s.toFixed(2);
   let filtro=normalizar(document.getElementById("filtro")?.value||""); let html="";
   for(let t of transacoes){ if(filtro && !normalizar(t.categoria).includes(filtro)) continue; html+='<div class="item"><span>'+t.desc+'<br><small style="color:#94a3b8">'+t.categoria+'</small></span><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+t.valor.toFixed(2)+'</b></div>'; }
-  document.getElementById("lista")?.innerHTML=html||"<p style='color:#94a3b8'>Nenhuma transação</p>";
+  const listaEl=document.getElementById("lista");if(listaEl)listaEl.innerHTML=html;
   atualizarGrafico();
   verificarAlerta();
   preverSaldo();
