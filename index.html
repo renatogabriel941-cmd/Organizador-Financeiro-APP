@@ -39,8 +39,6 @@
 </head>
 <body>
 <div class="container">
-
-  <!-- TELA DE LOGIN -->
   <div id="telaLogin">
     <h1>Financeiro<span>IA</span> 💰</h1>
     <p style="color:#94a3b8">v5 - Com login • Seus dados sincronizam nos seus aparelhos</p>
@@ -53,36 +51,44 @@
     </div>
   </div>
 
-  <!-- APP -->
   <div id="telaApp" style="display:none">
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:15px;">
-  <div style="display:flex; align-items:center; gap:10px;">
-  <div style="width:52px; height:52px; background:#22c55e; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:28px;">💰</div>
-  <div style="font-size:17px; font-weight:800; white-space:nowrap;">ORGANIZADOR FINANCEIRO IA 💰</div>
-</div>
-</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:52px; height:52px; background:#22c55e; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:28px;">💰</div>
+        <div style="font-size:17px; font-weight:800; white-space:nowrap;">ORGANIZADOR FINANCEIRO IA 💰</div>
+      </div>
+    </div>
     <p style="color:#94a3b8">v5 - Logado como <b id="emailLogado" style="color:#fff"></b> <span id="status" class="status offline">● Conectando...</span></p>
     <button class="btn-sec" onclick="sair()" style="width:auto;padding:8px 14px">Sair</button>
     <div class="cards">
-      <div class="card saldo" style="background:linear-gradient(135deg,#22c55e,#15803d);
-      border:none; box-shadow:0 10px 25px rgba(34,197,94,0.35); padding:20px;"><small style="color:rgba(255,255,255,0.85);
-      font-size:12px; letter-spacing:1px; font-weight:700;">SALDO ATUAL</small><b id="saldo" style="color:#fff;
-      font-size:22px;white-space:nowrap; font-weight:900; margin-top:4px;">R$ 0</b>
-      </div>
+      <div class="card saldo" style="background:linear-gradient(135deg,#22c55e,#15803d);border:none; box-shadow:0 10px 25px rgba(34,197,94,0.35); padding:20px;"><small style="color:rgba(255,255,255,0.85);font-size:12px; letter-spacing:1px; font-weight:700;">SALDO ATUAL</small><b id="saldo" style="color:#fff;font-size:22px;white-space:nowrap; font-weight:900; margin-top:4px;">R$ 0</b></div>
       <div class="card"><small>Entradas</small><b id="entradas" style="color:#22c55e">R$ 0</b></div>
       <div class="card"><small>Saídas</small><b id="saidas" style="color:#f87171">R$ 0</b></div>
     </div>
-    <div id="alerta" style="display:none; background:#fff3cd; border:1px solid #ffc107; padding:12px; border-radius:10px;
-    margin:10px 0; font-weight:bold; color:#856404;"></div>
-    <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;
-    margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
+    <div id="alerta" style="display:none; background:#fff3cd; border:1px solid #ffc107; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#856404;"></div>
+    <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
     <div class="box"><h3>📊 Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94a3b8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
     <div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><input id="categoria" placeholder="Categoria - Ex: Alimentação"><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
     <div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
+
+    <!-- CORRIGIDO: faltava essa seção inteira -->
+    <div class="box"><h3>📋 Extrato</h3>
+      <input id="filtro" placeholder="Filtrar por categoria..." oninput="render()">
+      <div id="lista"></div>
+      <button class="btn-danger" onclick="limpar()">Apagar tudo</button>
+    </div>
+
+    <!-- CORRIGIDO: faltava o chat da IA -->
+    <div class="box"><h3>🤖 Pergunte pra IA</h3>
+      <div id="chat" class="chat"></div>
+      <input id="pergunta" placeholder="Ex: Onde estou gastando mais?">
+      <button onclick="perguntar()">Perguntar</button>
+    </div>
   </div>
 </div>
 
 <script>
+const GEMINI_KEY = "SUA_CHAVE_AQUI";
 const firebaseConfig = {
   apiKey: "AIzaSyApo_KV8-V7udeyo1dvseJNM5gcnixwaN8",
   authDomain: "organizador-financeiro-ia.firebaseapp.com",
@@ -99,7 +105,12 @@ let transacoes = [];
 let unsubscribe = null;
 let uidAtual = null;
 
-function normalizar(t){ return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+// Atalho seguro: nunca trava se o elemento não existir
+function el(id){ return document.getElementById(id); }
+function setText(id, txt){ const e = el(id); if(e) e.innerText = txt; }
+function setHTML(id, html){ const e = el(id); if(e) e.innerHTML = html; }
+
+function normalizar(t){ return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
 function gerarDica(){
   const dicas = [
     "Tente guardar 10% do que você ganha antes de gastar. O que sobra, você gasta sem culpa.",
@@ -109,8 +120,7 @@ function gerarDica(){
     "Antes de comprar por impulso, espera 24h. Se ainda quiser, compra. 80% das vezes você desiste.",
     "Anotar todo gasto, mesmo de R$ 2, faz você economizar até 20% no mês sem perceber."
   ];
-  const sorteada = dicas[Math.floor(Math.random() * dicas.length)];
-  document.getElementById("dicaTexto").innerText = sorteada;
+  setText("dicaTexto", dicas[Math.floor(Math.random() * dicas.length)]);
 }
 function detectarCategoria(texto){
   const t = normalizar(texto);
@@ -123,47 +133,35 @@ function detectarCategoria(texto){
   return "";
 }
 function autoCategorizar(){
-  const desc = document.getElementById("desc").value;
-  const cat = detectarCategoria(desc);
-  if(cat){
-    document.getElementById("categoria").value = cat;
-  }
+  const descEl = el("desc"); const catEl = el("categoria");
+  if(!descEl || !catEl) return;
+  const cat = detectarCategoria(descEl.value);
+  if(cat) catEl.value = cat;
+}
+function lerValorDeTexto(id){
+  const e = el(id); if(!e) return 0;
+  return parseFloat((e.textContent||"").replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
 }
 function verificarAlerta(){
-  const elEntradas = document.getElementById("entradas");
-  const elSaidas = document.getElementById("saidas");
-  const alertaDiv = document.getElementById("alerta");
-  if(!elEntradas || !elSaidas || !alertaDiv) return;
-
-  const entradas = parseFloat(elEntradas.textContent.replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
-  const saidas = parseFloat(elSaidas.textContent.replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
-
+  const alertaDiv = el("alerta"); if(!alertaDiv) return;
+  const entradas = lerValorDeTexto("entradas");
+  const saidas = lerValorDeTexto("saidas");
   if(entradas > 0 && saidas >= entradas * 0.8){
     alertaDiv.style.display = "block";
     alertaDiv.textContent = "⚠️ Atenção! Você já gastou " + Math.round(saidas/entradas*100) + "% do que ganhou esse mês!";
-  } else {
-    alertaDiv.style.display = "none";
-  }
+  } else { alertaDiv.style.display = "none"; }
 }
 function preverSaldo(){
-  const elEntradas = document.getElementById("entradas");
-  const elSaidas = document.getElementById("saidas");
-  const prevDiv = document.getElementById("previsao");
-  if(!elEntradas || !elSaidas || !prevDiv) return;
-
-  const entradas = parseFloat(elEntradas.textContent.replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
-  const saidas = parseFloat(elSaidas.textContent.replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
-
+  const prevDiv = el("previsao"); if(!prevDiv) return;
+  const entradas = lerValorDeTexto("entradas");
+  const saidas = lerValorDeTexto("saidas");
   const hoje = new Date();
   const diaAtual = hoje.getDate();
   const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth()+1, 0).getDate();
-
   if(saidas <= 0 || diaAtual <= 0) { prevDiv.style.display = "none"; return; }
-
   const mediaDiaria = saidas / diaAtual;
   const gastoPrevisto = mediaDiaria * diasNoMes;
   const saldoPrevisto = entradas - gastoPrevisto;
-
   prevDiv.style.display = "block";
   prevDiv.textContent = "🔮 Previsão IA: Nesse ritmo, você vai gastar R$ " + gastoPrevisto.toFixed(2) + " até o fim do mês e terminar com R$ " + saldoPrevisto.toFixed(2) + " de saldo.";
 }
@@ -171,59 +169,57 @@ function preverSaldo(){
 auth.onAuthStateChanged((user)=>{
   if(user){
     uidAtual = user.uid;
-    document.getElementById("telaLogin").style.display="none";
-    document.getElementById("telaApp").style.display="block";
-    document.getElementById("emailLogado").innerText = user.email;
-    // Escuta SÓ os dados DESSE usuário, em tempo real, nos 2 aparelhos
+    const tl = el("telaLogin"); if(tl) tl.style.display="none";
+    const ta = el("telaApp"); if(ta) ta.style.display="block";
+    setText("emailLogado", user.email);
     if(unsubscribe) unsubscribe();
     unsubscribe = db.collection("usuarios").doc(uidAtual).onSnapshot((doc)=>{
       transacoes = doc.exists ? (doc.data().lista || []) : [];
-      document.getElementById("status").innerText = "● Nuvem ligada";
-      document.getElementById("status").className = "status online";
+      const st = el("status");
+      if(st){ st.innerText = "● Nuvem ligada"; st.className = "status online"; }
       render();
-    }, ()=>{ document.getElementById("status").innerText = "● Erro nuvem"; });
+    }, ()=>{ setText("status", "● Erro nuvem"); });
   } else {
     uidAtual = null; transacoes = [];
     if(unsubscribe) unsubscribe();
-    document.getElementById("telaLogin").style.display="block";
-    document.getElementById("telaApp").style.display="none";
+    const tl = el("telaLogin"); if(tl) tl.style.display="block";
+    const ta = el("telaApp"); if(ta) ta.style.display="none";
   }
 });
 
 async function entrar(){
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
+  const email = (el("email")?.value||"").trim();
+  const senha = el("senha")?.value||"";
   try{ await auth.signInWithEmailAndPassword(email, senha); }
-  catch(e){ document.getElementById("erroLogin").innerText = "E-mail ou senha errados. Se não tem conta, clica em Criar conta nova."; }
+  catch(e){ setText("erroLogin", "E-mail ou senha errados. Se não tem conta, clica em Criar conta nova."); }
 }
 async function criarConta(){
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
-  if(senha.length < 6){ document.getElementById("erroLogin").innerText = "A senha precisa ter no mínimo 6 dígitos."; return; }
+  const email = (el("email")?.value||"").trim();
+  const senha = el("senha")?.value||"";
+  if(senha.length < 6){ setText("erroLogin", "A senha precisa ter no mínimo 6 dígitos."); return; }
   try{ await auth.createUserWithEmailAndPassword(email, senha); }
-  catch(e){ document.getElementById("erroLogin").innerText = "Não deu pra criar. Esse e-mail já pode existir ou está inválido."; }
+  catch(e){ setText("erroLogin", "Não deu pra criar. Esse e-mail já pode existir ou está inválido."); }
 }
 function sair(){ auth.signOut(); }
-
 function salvar(){
   if(!uidAtual) return;
   db.collection("usuarios").doc(uidAtual).set({ lista: transacoes });
   render();
 }
 function adicionar(){
-  const desc=document.getElementById("desc").value; const valor=parseFloat(document.getElementById("valor").value); const categoria=document.getElementById("categoria").value; const tipo=document.getElementById("tipo").value;
+  const desc = el("desc")?.value||""; const valor = parseFloat(el("valor")?.value||""); const categoria = el("categoria")?.value||""; const tipo = el("tipo")?.value||"saida";
   if(!desc||!valor||!categoria){ alert("Preencha tudo!"); return; }
-  transacoes.push({desc,valor,categoria,tipo});
-  document.getElementById("desc").value=""; document.getElementById("valor").value=""; document.getElementById("categoria").value="";
+  transacoes.push({desc, valor, categoria, tipo});
+  if(el("desc")) el("desc").value=""; if(el("valor")) el("valor").value=""; if(el("categoria")) el("categoria").value="";
   salvar();
 }
 function limpar(){ if(confirm("Apagar tudo?")){ transacoes=[]; salvar(); } }
 
 async function perguntar(){
-  const input = document.getElementById("pergunta");
+  const input = el("pergunta"); const chat = el("chat");
+  if(!input || !chat) return;
   const pergunta = input.value.trim(); if(!pergunta) return;
-  const chat = document.getElementById("chat");
-  chat.innerHTML += '<div class="msg msg-user">' + pergunta + '</div>'; input.value = "";
+  chat.innerHTML += '<div class="msg msg-user">' + pergunta.replace(/</g,"&lt;") + '</div>'; input.value = "";
   chat.innerHTML += '<div class="msg msg-ia" id="pensando">Gemini pensando...</div>'; chat.scrollTop = chat.scrollHeight;
   let resumo = transacoes.map(t => t.tipo + ": " + t.desc + " - R$ " + t.valor + " - categoria " + t.categoria).join("\n");
   let entradas = transacoes.filter(t=>t.tipo==="entrada").reduce((a,b)=>a+b.valor,0);
@@ -232,43 +228,45 @@ async function perguntar(){
   const modelos = ["gemini-2.0-flash", "gemini-1.5-flash"];
   let textoFinal = "";
   for(let modelo of modelos){
-    const el = document.getElementById("pensando"); if(el) el.innerText = "Tentando "+modelo+"...";
+    const pens = el("pensando"); if(pens) pens.innerText = "Tentando "+modelo+"...";
     try{
       const resp = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+modelo+":generateContent?key="+GEMINI_KEY, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] }) });
       const data = await resp.json();
-      if(data?.candidates?.[0]?.content){ textoFinal = data.candidates[0].content.parts[0].text; break; }
+      if(data?.candidates?.[0]?.content?.parts?.[0]?.text){ textoFinal = data.candidates[0].content.parts[0].text; break; }
     }catch(e){}
   }
-  textoFinal = textoFinal.replace(/\*\*/g,"").replace(/\*/g,"");
+  textoFinal = (textoFinal||"").replace(/\*\*/g,"").replace(/\*/g,"");
   if(!textoFinal) textoFinal = "A IA tá lotada agora. Espera 30 seg e pergunta de novo!";
-  const p = document.getElementById("pensando"); if(p) p.remove();
-  chat.innerHTML += '<div class="msg msg-ia">'+textoFinal+'</div>'; chat.scrollTop = chat.scrollHeight;
+  const p = el("pensando"); if(p) p.remove();
+  chat.innerHTML += '<div class="msg msg-ia">'+textoFinal.replace(/</g,"&lt;")+'</div>'; chat.scrollTop = chat.scrollHeight;
 }
 
 let meuGrafico=null;
 const CORES=["#22c55e","#3b82f6","#f59e0b","#ef4444","#a855f7","#ec4899","#14b8a6","#f97316"];
 function atualizarGrafico(){
-  let porCat={}; for(let t of transacoes){ if(t.tipo==="saida"){ porCat[t.categoria]=(porCat[t.categoria]||0)+t.valor; } }
+  let porCat={}; for(let t of transacoes){ if(t.tipo==="saida"){ porCat[t.categoria]=(porCat[t.categoria]||0)+(Number(t.valor)||0); } }
   let labels=Object.keys(porCat); let valores=Object.values(porCat);
-  let canvas=document.getElementById("grafico");
-  document.getElementById("semDados").style.display=labels.length?"none":"block";
-  canvas.style.display=labels.length?"block":"none";
-  if(meuGrafico) meuGrafico.destroy();
-  const legEl=document.getElementById("legenda");if(legEl)legEl.innerHTML=""; }
+  let canvas=el("grafico");
+  const semEl = el("semDados"); if(semEl) semEl.style.display = labels.length ? "none" : "block";
+  if(canvas) canvas.style.display = labels.length ? "block" : "none";
+  if(meuGrafico){ meuGrafico.destroy(); meuGrafico=null; }
+  // CORRIGIDO: tirava a } extra e o legendaHTML que não existia
+  const legEl = el("legenda"); if(legEl) legEl.innerHTML = "";
+  if(!canvas || labels.length===0) return;
   meuGrafico=new Chart(canvas,{ type:"doughnut", data:{ labels:labels, datasets:[{ data:valores, backgroundColor:CORES, borderWidth:0 }] }, options:{ plugins:{ legend:{ display:false } }, cutout:"65%" } });
   let total=valores.reduce((a,b)=>a+b,0); let htmlLeg="";
-  for(let i=0;i<labels.length;i++){ let pct=((valores[i]/total)*100).toFixed(0); htmlLeg += '<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+valores[i].toFixed(0)+' ('+pct+'%)</span>'; }
-  if(legEl)legEl.innerHTML+=`<div style="display:flex;gap:8px;flex-wrap:wrap">${legendaHTML}</div>`;
+  for(let i=0;i<labels.length;i++){ let pct= total>0 ? ((valores[i]/total)*100).toFixed(0) : 0; htmlLeg += '<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+Number(valores[i]).toFixed(0)+' ('+pct+'%)</span>'; }
+  if(legEl) legEl.innerHTML = htmlLeg;
   verificarAlerta();
 }
 function render(){
-  let e=0,s=0; for(let t of transacoes){ if(t.tipo==="entrada") e+=t.valor; else s+=t.valor; }
-  document.getElementById("saldo").innerText="R$ "+(e-s).toFixed(2);
-  document.getElementById("entradas").innerText="R$ "+e.toFixed(2);
-  document.getElementById("saidas").innerText="R$ "+s.toFixed(2);
-  let filtro=normalizar(document.getElementById("filtro")?.value||""); let html="";
-  for(let t of transacoes){ if(filtro && !normalizar(t.categoria).includes(filtro)) continue; html+='<div class="item"><span>'+t.desc+'<br><small style="color:#94a3b8">'+t.categoria+'</small></span><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+t.valor.toFixed(2)+'</b></div>'; }
-  const listaEl=document.getElementById("lista");if(listaEl)listaEl.innerHTML=html;
+  let e=0,s=0; for(let t of transacoes){ if(t.tipo==="entrada") e+=Number(t.valor)||0; else s+=Number(t.valor)||0; }
+  setText("saldo", "R$ "+(e-s).toFixed(2));
+  setText("entradas", "R$ "+e.toFixed(2));
+  setText("saidas", "R$ "+s.toFixed(2));
+  let filtro=normalizar(el("filtro")?.value||""); let html="";
+  for(let t of transacoes){ if(filtro && !normalizar(t.categoria).includes(filtro)) continue; html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+'</small></span><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Number(t.valor).toFixed(2)+'</b></div>'; }
+  setHTML("lista", html);
   atualizarGrafico();
   verificarAlerta();
   preverSaldo();
