@@ -266,7 +266,7 @@ function render(){
   document.getElementById("saldo").innerText="R$ "+(e-s).toFixed(2);
   document.getElementById("entradas").innerText="R$ "+e.toFixed(2);
   document.getElementById("saidas").innerText="R$ "+s.toFixed(2);
-  let filtro=normalizar(document.getElementById("filtro").value||""); let html="";
+  let filtro=normalizar(document.getElementById("filtro")?.value||""); let html="";
   for(let t of transacoes){ if(filtro && !normalizar(t.categoria).includes(filtro)) continue; html+='<div class="item"><span>'+t.desc+'<br><small style="color:#94a3b8">'+t.categoria+'</small></span><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+t.valor.toFixed(2)+'</b></div>'; }
   document.getElementById("lista").innerHTML=html||"<p style='color:#94a3b8'>Nenhuma transação</p>";
   atualizarGrafico();
