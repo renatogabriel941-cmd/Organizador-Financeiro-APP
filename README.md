@@ -1,1 +1,2 @@
 # Organizador-Financeiro-APP
+Projeto feito para organizar a vida financeira e saber para onde o dinheiro está indo no final do mês,comecei ele como um projeto da faculdade e pretendo ir melhorando ele cada vez mais. De início já consegue adicionar entradas e saídas,tem um gráfico indicando a porcentagem de gastos no mês,logo em seguida tem o histórico de transações e tem um chatbot IA para te ajudar a identificar aonde está gastando mais e economizar,pretendo adicionar mais algumas funções futuramente.
