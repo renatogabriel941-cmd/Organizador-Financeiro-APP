@@ -32,6 +32,7 @@
   .msg{padding:10px 12px;border-radius:12px;max-width:90%;line-height:1.5;white-space:pre-wrap}
   .msg-user{background:#3b82f6;align-self:flex-end}
   .msg-ia{background:#0f172a;align-self:flex-start;border:1px solid #334155}
+  #telaBoasVindas{display:block}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4F46E5">
@@ -39,6 +40,21 @@
 </head>
 <body>
 <div class="container">
+  <div id="telaBoasVindas">
+  <div style="text-align:center;padding:20px 0">
+    <div style="font-size:64px">💰</div>
+    <h1 style="font-size:28px">Financeiro<span style="color:#22c55e">IA</span></h1>
+    <p style="color:#94a3b8">Controle seu dinheiro, veja pra onde ele vai e receba dicas da IA.</p>
+  </div>
+  <div class="box" style="text-align:center">
+    <h3>📱 Instale como App</h3>
+    <p style="color:#94a3b8;font-size:14px">Fica na tela inicial, abre igual app de banco, sem precisar abrir o navegador.</p>
+    <button id="btnInstalar" onclick="instalarApp()">⬇️ INSTALAR APP AGORA</button>
+    <p id="textoInstalar" style="font-size:12px;color:#94a3b8;margin-top:8px">No iPhone: Compartilhar > Adicionar à Tela de Início</p>
+  </div>
+  <button onclick="mostrarLogin()">Já tenho conta - Entrar →</button>
+  <button class="btn-sec" onclick="mostrarLogin()">Criar conta grátis</button>
+</div>
   <div id="telaLogin">
     <h1>Financeiro<span>IA</span> 💰</h1>
     <p style="color:#94a3b8">v5 - Com login • Seus dados sincronizam nos seus aparelhos</p>
@@ -117,6 +133,27 @@
 </div>
 
 <script>
+  let promptInstalar = null;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault();
+  promptInstalar = e;
+  document.getElementById('textoInstalar').innerText = "Pronto! Clica no botão verde pra instalar.";
+});
+async function instalarApp(){
+  if(promptInstalar){
+    promptInstalar.prompt();
+    await promptInstalar.userChoice;
+    promptInstalar = null;
+  } else {
+    alert("No Android: menu ⋮ > Instalar app / Adicionar à tela inicial\nNo iPhone: Compartilhar > Adicionar à Tela de Início");
+  }
+}
+function mostrarLogin(){
+  document.getElementById('telaBoasVindas').style.display='none';
+  document.getElementById('telaLogin').style.display='block';
+}
+// Esconde o login no começo, mostra a capa
+document.getElementById('telaLogin').style.display='none';
 const GEMINI_KEY = "AQ.Ab8RN6JnI0X5MDo1XI4D584wVHlpd5JYLoK6NphleEuilYba1g";
 const firebaseConfig = {
   apiKey: "AIzaSyApo_KV8-V7udeyo1dvseJNM5gcnixwaN8",
