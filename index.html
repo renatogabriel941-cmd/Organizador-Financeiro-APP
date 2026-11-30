@@ -17,31 +17,167 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui;background:#F1F5F9;color:#1E293B;padding:16px}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#EFF6FF 40%,#F8FAFC 100%);color:#0F172A;padding:16px;min-height:100vh}
 .container{max-width:480px;margin:auto}
-h1{font-size:24px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#FFFFFF;padding:14px;border-radius:14px;border:1px solid #E2E8F0;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
-.card small{color:#64748B}.card b{display:block;font-size:18px;margin-top:4px}
-.saldo{background:#16A34A;color:#fff}
-.box{background:#FFFFFF;padding:16px;border-radius:14px;margin-bottom:14px;border:1px solid #E2E8F0;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#1E293B;outline:none}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#16A34A;font-weight:800;cursor:pointer;color:#fff}
-.btn-sec{background:#FFFFFF;color:#1E293B;border:1px solid #CBD5E1;margin-top:8px}
-.btn-danger{background:transparent;color:#DC2626;border:1px solid #FCA5A5;margin-top:10px}
-.item{display:flex;justify-content:space-between;background:#F8FAFC;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #E2E8F0}
-.entrada{color:#16A34A}.saida{color:#DC2626}
+h1,h2,h3{font-family:'Poppins',sans-serif;letter-spacing:-0.5px}
+h1{font-size:26px;font-weight:800}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:16px;border-radius:20px;border:1px solid #DBEAFE;box-shadow:0 8px 20px rgba(59,130,246,0.08)}
+.card small{color:#64748B;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.5px}.card b{display:block;font-size:20px;margin-top:6px;font-family:'Poppins',sans-serif}
+.saldo{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;border:none;box-shadow:0 10px 25px rgba(22,163,74,0.25)}
+.box{background:rgba(255,255,255,0.9);padding:18px;border-radius:20px;margin-bottom:14px;border:1px solid #DBEAFE;box-shadow:0 8px 20px rgba(59,130,246,0.08)}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1.5px solid #BFDBFE;background:#fff;color:#0F172A;outline:none;font-family:'Inter',sans-serif;font-size:15px}
+input:focus{border-color:#3B82F6;box-shadow:0 0 0 3px #DBEAFE}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#22C55E,#16A34A);font-weight:800;cursor:pointer;color:#fff;font-family:'Poppins',sans-serif;letter-spacing:0.3px;box-shadow:0 8px 18px rgba(22,163,74,0.2)}
+.btn-sec{background:#fff;color:#0F172A;border:1.5px solid #BFDBFE;margin-top:8px;box-shadow:none}
+.btn-danger{background:transparent;color:#DC2626;border:1px solid #FCA5A5;margin-top:10px;box-shadow:none}
+.item{display:flex;justify-content:space-between;background:#EFF6FF;padding:13px;border-radius:14px;margin:6px 0;border:1px solid #DBEAFE}
+.entrada{color:#16A34A;font-weight:700}.saida{color:#DC2626;font-weight:700}
 .legenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
 .legenda span{display:flex;align-items:center;gap:5px}
 .bolinha{width:12px;height:12px;border-radius:50%;display:inline-block}
-.status{font-size:12px;padding:6px 10px;border-radius:20px;display:inline-block}
+.status{font-size:12px;padding:6px 12px;border-radius:20px;display:inline-block;font-weight:700}
 .online{background:#DCFCE7;color:#16A34A}.offline{background:#FEE2E2;color:#DC2626}
 .chat{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.msg{padding:10px;border-radius:12px;max-width:90%;line-height:1.5;white-space:pre-wrap}
-.msg-user{background:#16A34A;color:#fff;align-self:flex-end}
-.msg-ia{background:#FFFFFF;align-self:flex-start;border:1px solid #E2E8F0}
+.msg{padding:12px 14px;border-radius:16px;max-width:90%;line-height:1.5;white-space:pre-wrap}
+.msg-user{background:#3B82F6;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-ia{background:#fff;align-self:flex-start;border:1px solid #DBEAFE;border-bottom-left-radius:4px}
 #telaBoasVindas{display:block}
+/* CORREÇÃO DO NOME */
+h1,h2,h3,p,span,div,small,label{ color:#0F172A !important; }
+.saldo *, .saldo b, .saldo small{ color:#fff !important; }
+button, .msg-user{ color:#fff !important; }
+.entrada{ color:#16A34A !important; }
+.saida{ color:#DC2626 !important; }
+
+/* ESPALHAR CONTEÚDO */
+.container{ max-width:1100px !important; padding:0 24px !important; }
+.cards{ grid-template-columns:repeat(4,1fr) !important; gap:16px !important; }
+.box{ padding:24px !important; }
+h1{ font-size:32px !important; }
+
+@media (max-width:700px){
+  .container{ max-width:100% !important; padding:0 12px !important; }
+  .cards{ grid-template-columns:1fr 1fr !important; }
+  h1{ font-size:26px !important; }
+}
+/* FUNDO AZUL CLARO NEON */
+body{
+  background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 30%, #7DF9FF 60%, #A5F3FC 100%) !important;
+  background-attachment: fixed !important;
+}
+.container{ max-width:1100px !important; }
+.card{
+  background: rgba(255,255,255,0.92) !important;
+  border: 1px solid #67E8F9 !important;
+  box-shadow: 0 0 20px rgba(0,229,255,0.45), 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+.box{
+  background: rgba(255,255,255,0.92) !important;
+  border: 1px solid #67E8F9 !important;
+  box-shadow: 0 0 25px rgba(0,229,255,0.4), 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+h1,h2,h3,p,span,div,small,label{ color:#082F49 !important; }
+.saldo *, .saldo b, .saldo small{ color:#fff !important; }
+button{ box-shadow: 0 0 18px rgba(34,197,94,0.55) !important; }
+.item{ border:1px solid #67E8F9 !important; background:#F0FDFF !important; }
+input,select{ border:1.5px solid #22D3EE !important; }
+input:focus{ box-shadow: 0 0 0 3px rgba(34,211,238,0.4) !important; border-color:#06B6D4 !important; }
+/* CONSERTAR BOTÕES QUE SUMIRAM */
+button{ color:#fff !important; }
+.btn-sec{
+  background:#fff !important;
+  color:#082F49 !important;
+  border:1.5px solid #22D3EE !important;
+  box-shadow:none !important;
+}
+.btn-danger{
+  background:#fff !important;
+  color:#DC2626 !important;
+  border:1.5px solid #FCA5A5 !important;
+  box-shadow:none !important;
+}
+/* FUNDO ANIMADO 1A -> 1C - COM FADE */
+body{
+  background: #000000 !important;
+  position: relative !important;
+  overflow-x: hidden !important;
+}
+body::before{
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+  background: linear-gradient(135deg, #000000, #020617, #0A1A3A, #00E5FF) !important;
+}
+body::after{
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: linear-gradient(135deg, #030712, #111827, #1E3A8A, #3B82F6) !important;
+  opacity: 0 !important;
+  animation: fadeFundo 3s ease-in-out infinite alternate !important;
+}
+@keyframes fadeFundo{
+  0%{ opacity: 0; }
+  100%{ opacity: 1; }
+}
+
+/* Texto do Olá pra aparecer no fundo escuro */
+h2, .saudacao{
+  color: #fff !important;
+}
+/* BALÕES TRANSPARENTES - EFEITO VIDRO */
+.card, .box, .painel, .container > div{
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.25) !important;
+  color: #fff !important;
+}
+
+/* Textos dentro dos balões ficam brancos */
+.card h3, .card p, .card span, .card div,
+.box h3, .box p, .box span{
+  color: #fff !important;
+}
+/* Mantém os valores coloridos */
+.card span[style*="green"], .card .verde{ color: #4ADE80 !important; }
+.card span[style*="red"], .card .vermelho{ color: #F87171 !important; }
+
+/* NOME LÁ EM CIMA BEM VISÍVEL */
+h2, h2 b, h2 span, h2 strong, .nome, #nomeUsuario{
+  color: #fff !important;
+  text-shadow: 0 0 15px #00E5FF, 0 0 30px #00E5FF !important;
+  font-weight: 800 !important;
+}
+h2{
+  color: #E0F2FE !important;
+}
+/* TIRAR BORDA BRANCA DO QUADRADO GRANDE */
+.container, .app, main, .wrapper, .painel-principal{
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+}
+/* REMOVER BORDA DA DIREITA - FORÇADO */
+body > div, .container, #app, .app, main, .wrapper, .content{
+  border: none !important;
+  border-right: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Tira a borda de todos os balões também, se quiser tudo limpo */
+.box{
+  border: none !important;
+}
+</style>
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0A1A3A">
@@ -85,7 +221,7 @@ button{width:100%;padding:13px;border:0;border-radius:10px;background:#16A34A;fo
         <div style="font-size:17px; font-weight:800; white-space:nowrap;">LevelUP Finanças📈💰</div>
       </div>
     </div>
-    <p style="color:#94a3b8; font-size:18px;">Olá, <b id="nomeUsuario" style="color:#fff">Renato Gabriel</b> 👋 <span id="status" class="status offline">● Conectando...</span></p>
+    <p style="color:#94a3b8; font-size:18px;">Olá, <b id="nomeUsuario" style="color:#090152">Renato Gabriel</b> 👋 <span id="status" class="status offline">● Conectando...</span></p>
     <button class="btn-sec" onclick="sair()" style="width:auto;padding:8px 14px">Sair</button>
     <div class="cards">
       <div class="card saldo" style="background:linear-gradient(135deg,#22c55e,#15803d);border:none; box-shadow:0 10px 25px rgba(34,197,94,0.35); padding:20px;"><small style="color:rgba(255,255,255,0.85);font-size:12px; letter-spacing:1px; font-weight:700;">SALDO ATUAL</small><b id="saldo" style="color:#fff;font-size:22px;white-space:nowrap; font-weight:900; margin-top:4px;">R$ 0</b></div>
@@ -128,9 +264,9 @@ button{width:100%;padding:13px;border:0;border-radius:10px;background:#16A34A;fo
 <p id="totalFiltrado" style="font-size:13px; color:#94a3b8; margin:4px 0;"></p>
       <div id="lista"></div>
       
-      <button class="btn-sec" onclick="exportarCSV()">📥 Exportar extrato pra Excel (CSV)</button>
+      <div style="display:flex;gap:10px"></div><button class="btn-sec" onclick="exportarCSV()">📥 Exportar extrato pra Excel (CSV)</button>
 <input type="file" id="arquivoCSV" accept=".csv" style="display:none" onchange="importarCSV(event)">
-<button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">📤 Importar extrato (CSV)</button>
+<button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">📤 Importar extrato (CSV)</button></div>
 <button class="btn-danger" onclick="limpar()">Apagar tudo</button>
     </div>
 
