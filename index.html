@@ -65,8 +65,10 @@
 </div>
   <div id="telaLogin">
     <h1>LevelUP Finanças📈💰</h1>
-    <p style="color:#94a3b8">v5 - Com login • Seus dados sincronizam nos seus aparelhos</p>
+    
     <div class="box"><h3>🔐 Entrar</h3>
+      <input type="text" id="nomeInput" placeholder="Seu nome">
+<input type="text" id="sobrenomeInput" placeholder="Seu sobrenome">
       <input id="email" type="email" placeholder="Seu e-mail">
       <input id="senha" type="password" placeholder="Sua senha (mín. 6 dígitos)">
       <button onclick="entrar()">Entrar</button>
@@ -82,7 +84,7 @@
         <div style="font-size:17px; font-weight:800; white-space:nowrap;">LevelUP Finanças📈💰</div>
       </div>
     </div>
-    <p style="color:#94a3b8">v5 - Logado como <b id="emailLogado" style="color:#fff"></b> <span id="status" class="status offline">● Conectando...</span></p>
+    <p style="color:#94a3b8; font-size:18px;">Olá, <b id="nomeUsuario" style="color:#fff">Renato Gabriel</b> 👋 <span id="status" class="status offline">● Conectando...</span></p>
     <button class="btn-sec" onclick="sair()" style="width:auto;padding:8px 14px">Sair</button>
     <div class="cards">
       <div class="card saldo" style="background:linear-gradient(135deg,#22c55e,#15803d);border:none; box-shadow:0 10px 25px rgba(34,197,94,0.35); padding:20px;"><small style="color:rgba(255,255,255,0.85);font-size:12px; letter-spacing:1px; font-weight:700;">SALDO ATUAL</small><b id="saldo" style="color:#fff;font-size:22px;white-space:nowrap; font-weight:900; margin-top:4px;">R$ 0</b></div>
@@ -251,7 +253,12 @@ auth.onAuthStateChanged((user)=>{
     // Não mostra o app sozinho, espera clicar em Entrar na capa
     const tl = el("telaLogin"); if(tl) tl.style.display="none";
     const ta = el("telaApp"); if(ta) ta.style.display="none";
-    setText("emailLogado", user.email);
+    // Mostra nome em vez de email
+let nomeSalvo = localStorage.getItem('levelup_nome');
+if(!nomeSalvo){
+  nomeSalvo = 'Renato Gabriel';
+}
+setText("nomeUsuario", nomeSalvo);
     if(unsubscribe) unsubscribe();
     unsubscribe = db.collection("usuarios").doc(uidAtual).onSnapshot((doc)=>{
       transacoes = doc.exists ? (doc.data().lista || []) : [];
@@ -268,12 +275,26 @@ auth.onAuthStateChanged((user)=>{
 });
 
 async function entrar(){
+  const nomeDigitado = el("nomeInput")?.value||"".trim();
+const sobrenomeDigitado = el("sobrenomeInput")?.value||"".trim();
+if(nomeDigitado){
+  const completo = (nomeDigitado + ' ' + sobrenomeDigitado).trim();
+  localStorage.setItem('levelup_nome', completo);
+  setText("nomeUsuario", completo);
+}
   const email = (el("email")?.value||"").trim();
   const senha = el("senha")?.value||"";
   try{ await auth.signInWithEmailAndPassword(email, senha); }
   catch(e){ setText("erroLogin", "E-mail ou senha errados. Se não tem conta, clica em Criar conta nova."); }
 }
 async function criarConta(){
+  const nomeDigitado = el("nomeInput")?.value||"".trim();
+const sobrenomeDigitado = el("sobrenomeInput")?.value||"".trim();
+if(nomeDigitado){
+  const completo = (nomeDigitado + ' ' + sobrenomeDigitado).trim();
+  localStorage.setItem('levelup_nome', completo);
+  setText("nomeUsuario", completo);
+}
   const email = (el("email")?.value||"").trim();
   const senha = el("senha")?.value||"";
   if(senha.length < 6){ setText("erroLogin", "A senha precisa ter no mínimo 6 dígitos."); return; }
