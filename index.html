@@ -241,6 +241,22 @@ transacoes.push({desc, valor, categoria, tipo, data: dataHoje});
   salvar();
 }
 function limpar(){ if(confirm("Apagar tudo?")){ transacoes=[]; salvar(); } }
+function excluir(i){
+  if(!confirm("Excluir '" + transacoes[i].desc + "'?")) return;
+  transacoes.splice(i, 1);
+  salvar();
+}
+function editar(i){
+  let t = transacoes[i];
+  el("desc").value = t.desc;
+  el("valor").value = t.valor;
+  el("categoria").value = t.categoria;
+  el("tipo").value = t.tipo;
+  transacoes.splice(i, 1);
+  salvar();
+  window.scrollTo({top: 0, behavior: "smooth"});
+  alert("Agora edita ali em cima em 'Nova transação' e clica em Adicionar pra salvar.");
+}
 
 async function perguntar(){
   const input = el("pergunta"); const chat = el("chat");
@@ -309,18 +325,18 @@ function render(){
   let qtd=0, totalFiltro=0;
 
   // Mostra do mais novo pro mais antigo
-  let listaOrdenada = [...transacoes].reverse();
-  for(let t of listaOrdenada){
-    if(tipoFiltro !== "todos" && t.tipo !== tipoFiltro) continue;
-    if(busca && !normalizar(t.desc).includes(busca) && !normalizar(t.categoria).includes(busca)) continue;
-    if(mesFiltro !== "todos"){
-      let dataT = t.data || "";
-      if(!dataT.startsWith(mesFiltro)) continue;
-    }
-    qtd++; totalFiltro += Number(t.valor)||0;
-    let dataMostra = t.data ? " • " + t.data.split("-").reverse().join("/") : "";
-    html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Number(t.valor).toFixed(2)+'</b></div>';
+  for(let idx = transacoes.length - 1; idx >= 0; idx--){
+  let t = transacoes[idx];
+  if(tipoFiltro !== "todos" && t.tipo !== tipoFiltro) continue;
+  if(busca && !normalizar(t.desc).includes(busca) && !normalizar(t.categoria).includes(busca)) continue;
+  if(mesFiltro !== "todos"){
+    let dataT = t.data || "";
+    if(!dataT.startsWith(mesFiltro)) continue;
   }
+  qtd++; totalFiltro += Number(t.valor)||0;
+  let dataMostra = t.data ? " • " + t.data.split("-").reverse().join("/") : "";
+  html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><div style="text-align:right"><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Number(t.valor).toFixed(2)+'</b><br><button onclick="editar('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#3b82f6;">✏️ Editar</button> <button onclick="excluir('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#ef4444;">🗑️</button></div></div>';
+}
   setHTML("lista", html);
   setText("totalFiltrado", qtd + " resultado(s) • Total filtrado: R$ " + totalFiltro.toFixed(2));
   atualizarGrafico();
