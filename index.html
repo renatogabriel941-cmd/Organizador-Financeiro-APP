@@ -150,7 +150,12 @@ async function instalarApp(){
 }
 function mostrarLogin(){
   document.getElementById('telaBoasVindas').style.display='none';
-  document.getElementById('telaLogin').style.display='block';
+  // Se já tá logado, vai direto pro app, senão mostra o login
+  if(uidAtual){
+    document.getElementById('telaApp').style.display='block';
+  } else {
+    document.getElementById('telaLogin').style.display='block';
+  }
 }
 // Esconde o login no começo, mostra a capa
 document.getElementById('telaLogin').style.display='none';
@@ -235,8 +240,9 @@ function preverSaldo(){
 auth.onAuthStateChanged((user)=>{
   if(user){
     uidAtual = user.uid;
+    // Não mostra o app sozinho, espera clicar em Entrar na capa
     const tl = el("telaLogin"); if(tl) tl.style.display="none";
-    const ta = el("telaApp"); if(ta) ta.style.display="block";
+    const ta = el("telaApp"); if(ta) ta.style.display="none";
     setText("emailLogado", user.email);
     if(unsubscribe) unsubscribe();
     unsubscribe = db.collection("usuarios").doc(uidAtual).onSnapshot((doc)=>{
