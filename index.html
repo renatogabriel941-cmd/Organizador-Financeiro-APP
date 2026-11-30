@@ -100,7 +100,11 @@
 </div>
 <p id="totalFiltrado" style="font-size:13px; color:#94a3b8; margin:4px 0;"></p>
       <div id="lista"></div>
-      <button class="btn-danger" onclick="limpar()">Apagar tudo</button>
+      
+      <button class="btn-sec" onclick="exportarCSV()">📥 Exportar extrato pra Excel (CSV)</button>
+<input type="file" id="arquivoCSV" accept=".csv" style="display:none" onchange="importarCSV(event)">
+<button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">📤 Importar extrato (CSV)</button>
+<button class="btn-danger" onclick="limpar()">Apagar tudo</button>
     </div>
 
     <!-- CORRIGIDO: faltava o chat da IA -->
@@ -256,6 +260,54 @@ function editar(i){
   salvar();
   window.scrollTo({top: 0, behavior: "smooth"});
   alert("Agora edita ali em cima em 'Nova transação' e clica em Adicionar pra salvar.");
+}
+function exportarCSV(){
+  let busca=normalizar(el("busca")?.value||"");
+  let mesFiltro = el("filtroMes")?.value || "todos";
+  let tipoFiltro = el("filtroTipo")?.value || "todos";
+  let linhas = [["Descricao","Valor","Categoria","Tipo","Data"]];
+  for(let t of transacoes){
+    if(tipoFiltro !== "todos" && t.tipo !== tipoFiltro) continue;
+    if(busca && !normalizar(t.desc).includes(busca) && !normalizar(t.categoria).includes(busca)) continue;
+    if(mesFiltro !== "todos" && !(t.data||"").startsWith(mesFiltro)) continue;
+    linhas.push([t.desc, Number(t.valor).toFixed(2), t.categoria, t.tipo, t.data||""]);
+  }
+  if(linhas.length === 1){ alert("Nada pra exportar com esse filtro!"); return; }
+  let csv = "\uFEFF" + linhas.map(l => l.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(";")).join("\n");
+  let blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "extrato-financeiro.csv";
+  a.click();
+}
+
+function importarCSV(event){
+  let arquivo = event.target.files[0];
+  if(!arquivo) return;
+  let leitor = new FileReader();
+  leitor.onload = function(e){
+    let texto = e.target.result.replace(/^\uFEFF/, "");
+    let linhas = texto.split("\n").filter(l => l.trim() !== "");
+    let novas = [];
+    for(let i=1; i<linhas.length; i++){
+      let partes = linhas[i].match(/(".*?"|[^";]+)(?=\s*;|\s*$)/g) || [];
+      let limparCampo = (s) => (s||"").replace(/^"|"$/g,"").replace(/""/g,'"').trim();
+      let desc = limparCampo(partes[0]);
+      let valor = parseFloat(limparCampo(partes[1]).replace(",","."));
+      let categoria = limparCampo(partes[2]) || "Outros";
+      let tipo = limparCampo(partes[3]) || "saida";
+      let data = limparCampo(partes[4]);
+      if(desc && valor) novas.push({desc, valor, categoria, tipo, data});
+    }
+    if(novas.length === 0){ alert("Não achei nenhuma transação válida nesse arquivo!"); return; }
+    if(confirm("Importar " + novas.length + " transações? Elas vão ser adicionadas às que já existem.")){
+      transacoes = transacoes.concat(novas);
+      salvar();
+      alert("Importado com sucesso! ✅ " + novas.length + " transações adicionadas.");
+    }
+    event.target.value = "";
+  };
+  leitor.readAsText(arquivo, "utf-8");
 }
 
 async function perguntar(){
