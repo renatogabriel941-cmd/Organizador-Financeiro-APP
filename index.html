@@ -68,6 +68,17 @@
     <div id="alerta" style="display:none; background:#fff3cd; border:1px solid #ffc107; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#856404;"></div>
     <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
     <div class="box"><h3>📊 Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94a3b8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
+    <div class="box">
+  <h3>🎯 Meta do mês</h3>
+  <p style="font-size:13px; color:#666;">Quanto você quer gastar no máximo esse mês?</p>
+  <input id="inputMeta" type="number" placeholder="Ex: 2000" style="width:120px;">
+  <button onclick="salvarMeta()">Salvar meta</button>
+  <p id="textoMeta" style="margin-top:8px;"></p>
+  <div style="background:#eee; height:14px; border-radius:10px; overflow:hidden;">
+    <div id="barraMeta" style="height:100%; width:0%; background:#2ecc71; transition:0.5s;"></div>
+  </div>
+  <p id="alertaMeta" style="font-weight:700; margin-top:6px;"></p>
+</div>
     <div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><input id="categoria" placeholder="Categoria - Ex: Alimentação"><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
     <div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
 
@@ -279,8 +290,52 @@ function render(){
   setHTML("lista", html);
   atualizarGrafico();
   verificarAlerta();
+  atualizarMeta();
   preverSaldo();
 }
+function salvarMeta(){
+  let valor = Number(document.getElementById("inputMeta").value);
+  if(!valor) return;
+  localStorage.setItem("metaMes", valor);
+  atualizarMeta();
+}
+
+function atualizarMeta(){
+  let meta = Number(localStorage.getItem("metaMes") || 0);
+let total = 0;
+transacoes.forEach(t => {
+  if(t.tipo === "saida" || t.tipo === "despesa") total += Number(t.valor || 0);
+});
+
+  if(!meta) {
+    document.getElementById("textoMeta").innerText = "Defina sua meta do mês acima.";
+    return;
+  }
+
+  let perc = Math.round((total / meta) * 100);
+  document.getElementById("textoMeta").innerText = "Você gastou R$ " + total.toFixed(2) + " de R$ " + meta.toFixed(2) + " (" + perc + "%)";
+  document.getElementById("barraMeta").style.width = Math.min(perc, 100) + "%";
+
+  let alerta = document.getElementById("alertaMeta");
+  let barra = document.getElementById("barraMeta");
+
+  if(perc >= 100){
+    alerta.innerText = "🚨 Você atingiu 100% da sua meta!";
+    alerta.style.color = "#e74c3c";
+    barra.style.background = "#e74c3c";
+  } else if(perc >= 70){
+    alerta.innerText = "⚠️ Atenção: você já atingiu " + perc + "% da sua meta!";
+    alerta.style.color = "#f39c12";
+    barra.style.background = "#f39c12";
+  } else {
+    alerta.innerText = "✅ Dentro da meta";
+    alerta.style.color = "#2ecc71";
+    barra.style.background = "#2ecc71";
+  }
+  document.getElementById("inputMeta").value = meta;
+}
+
+atualizarMeta();
 </script>
 </body>
 </html>
