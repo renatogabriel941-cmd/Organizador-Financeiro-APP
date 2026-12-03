@@ -187,6 +187,7 @@ body > div, .container, #app, .app, main, .wrapper, .content{
     <p id="textoInstalar" style="font-size:12px;color:#94a3b8;margin-top:8px">No iPhone: Compartilhar > Adicionar à Tela de Início</p>
   </div>
   <button onclick="mostrarLogin()">Já tenho conta - Entrar →</button>
+  <button type="button" onclick="esqueciSenha()" style="background:none; border:none; color:#6366f1; cursor:pointer; margin-top:8px; font-size:13px;">Esqueci minha senha</button>
   <button class="btn-sec" onclick="mostrarLogin()">Criar nova conta</button>
 </div>
   <div id="telaLogin">
@@ -434,6 +435,7 @@ if(nomeDigitado){
   try{ await auth.signInWithEmailAndPassword(email, senha); }
   catch(e){ setText("erroLogin", "E-mail ou senha errados. Se não tem conta, clica em Criar conta nova."); }
 }
+
 async function criarConta(){
   const nomeDigitado = el("nomeInput")?.value||"".trim();
 const sobrenomeDigitado = el("sobrenomeInput")?.value||"".trim();
@@ -489,7 +491,13 @@ function adicionar(){
 }
 function limpar(){ if(confirm("Apagar tudo?")){ transacoes=[]; salvar(); } }
 function excluir(i){
-  if(!confirm("Excluir '" + transacoes[i].desc + "'?")) return;
+  let t = transacoes[i];
+  if(!confirm("Excluir " + t.desc + "?")) return;
+  if(t.categoria && t.categoria.startsWith("Fundo: ")){
+    let nomeFundo = t.categoria.replace("Fundo: ", "");
+    let f = fundos.find(x => x.nome === nomeFundo);
+    if(f) f.valor -= Number(t.valor);
+  }
   transacoes.splice(i, 1);
   salvar();
 }
@@ -499,10 +507,15 @@ function editar(i){
   el("valor").value = t.valor;
   el("categoria").value = t.categoria;
   el("tipo").value = t.tipo;
+  if(t.categoria && t.categoria.startsWith("Fundo: ")){
+    let nomeFundo = t.categoria.replace("Fundo: ", "");
+    let f = fundos.find(x => x.nome === nomeFundo);
+    if(f) f.valor -= Number(t.valor);
+  }
   transacoes.splice(i, 1);
   salvar();
   window.scrollTo({top: 0, behavior: "smooth"});
-  alert("Agora edita ali em cima em 'Nova transação' e clica em Adicionar pra salvar.");
+  alert("Agora edite e salve de novo!");
 }
 function exportarCSV(){
   let busca=normalizar(el("busca")?.value||"");
