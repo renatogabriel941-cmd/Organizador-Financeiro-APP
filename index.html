@@ -46,7 +46,7 @@ button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gra
 .msg-ia{background:#fff;align-self:flex-start;border:1px solid #DBEAFE;border-bottom-left-radius:4px}
 #telaBoasVindas{display:block}
 /* CORREÇÃO DO NOME */
-h1,h2,h3,p,span,div,small,label{ color:#0F172A !important; }
+h1,h2,h3,p,span,div,small,label{ color:#244ca3 !important; }
 .saldo *, .saldo b, .saldo small{ color:#fff !important; }
 button, .msg-user{ color:#fff !important; }
 .entrada{ color:#16A34A !important; }
@@ -98,32 +98,6 @@ button{ color:#fff !important; }
   color:#DC2626 !important;
   border:1.5px solid #FCA5A5 !important;
   box-shadow:none !important;
-}
-/* FUNDO ANIMADO 1A -> 1C - COM FADE */
-body{
-  background: #000000 !important;
-  position: relative !important;
-  overflow-x: hidden !important;
-}
-body::before{
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: -2 !important;
-  background: linear-gradient(135deg, #000000, #020617, #0A1A3A, #00E5FF) !important;
-}
-body::after{
-  content: "" !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: -1 !important;
-  background: linear-gradient(135deg, #030712, #111827, #1E3A8A, #3B82F6) !important;
-  opacity: 0 !important;
-  animation: fadeFundo 3s ease-in-out infinite alternate !important;
-}
-@keyframes fadeFundo{
-  0%{ opacity: 0; }
-  100%{ opacity: 1; }
 }
 
 /* Texto do Olá pra aparecer no fundo escuro */
@@ -177,10 +151,25 @@ body > div, .container, #app, .app, main, .wrapper, .content{
 .box{
   border: none !important;
 }
+#chat{ display:flex; flex-direction:column; gap:8px; }
+#chat div{ background:#1e293b; padding:10px 12px; border-radius:12px; }
+#chat b{ color:#a5b4fc; }
+#btnIA{
+  position:fixed; bottom:20px; right:20px;
+  width:60px; height:60px; border-radius:50%;
+  font-size:28px; border:none; cursor:pointer;
+  background:#6366f1; color:#fff;
+  box-shadow:0 4px 15px rgba(0,0,0,.4); z-index:999;
+}
+#boxIA{
+  position:fixed; bottom:90px; right:20px;
+  width:300px; max-width:calc(100vw - 40px);
+  z-index:999; box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
 </style>
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0A1A3A">
+<meta name="theme-color" content="#94a3b8">
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body>
@@ -188,17 +177,17 @@ body > div, .container, #app, .app, main, .wrapper, .content{
   <div id="telaBoasVindas">
   <div style="text-align:center;padding:20px 0">
     <div style="font-size:64px">💰</div>
-    <h1 style="font-size:28px">Financeiro<span style="color:#22c55e">IA</span></h1>
-    <p style="color:#94a3b8">Controle seu dinheiro, veja pra onde ele vai e receba dicas da IA.</p>
+    <h1 style="font-size:28px">LevelUP Finanças📈💰<span style="color:#97dcf7"></span></h1>
+    <p style="color:#97dcf7">Controle seu dinheiro, veja pra onde ele vai e receba dicas da IA.</p>
   </div>
   <div class="box" style="text-align:center">
     <h3>📱 Instale como App</h3>
-    <p style="color:#94a3b8;font-size:14px">Fica na tela inicial, abre igual app de banco, sem precisar abrir o navegador.</p>
+    <p style="color:#97dcf7;font-size:14px">Fica na tela inicial, abre igual app de banco, sem precisar abrir o navegador.</p>
     <button id="btnInstalar" onclick="instalarApp()">⬇️ INSTALAR APP AGORA</button>
     <p id="textoInstalar" style="font-size:12px;color:#94a3b8;margin-top:8px">No iPhone: Compartilhar > Adicionar à Tela de Início</p>
   </div>
   <button onclick="mostrarLogin()">Já tenho conta - Entrar →</button>
-  <button class="btn-sec" onclick="mostrarLogin()">Criar conta grátis</button>
+  <button class="btn-sec" onclick="mostrarLogin()">Criar nova conta</button>
 </div>
   <div id="telaLogin">
     <h1>LevelUP Finanças📈💰</h1>
@@ -209,7 +198,7 @@ body > div, .container, #app, .app, main, .wrapper, .content{
       <input id="email" type="email" placeholder="Seu e-mail">
       <input id="senha" type="password" placeholder="Sua senha (mín. 6 dígitos)">
       <button onclick="entrar()">Entrar</button>
-      <button class="btn-sec" onclick="criarConta()">Criar conta nova</button>
+      <button class="btn-sec" onclick="criarConta()">Criar nova conta</button>
       <p id="erroLogin" style="color:#f87171;font-size:13px"></p>
     </div>
   </div>
@@ -228,6 +217,21 @@ body > div, .container, #app, .app, main, .wrapper, .content{
       <div class="card"><small>Entradas</small><b id="entradas" style="color:#22c55e">R$ 0</b></div>
       <div class="card"><small>Saídas</small><b id="saidas" style="color:#f87171">R$ 0</b></div>
     </div>
+    <!-- COFRINHOS DINÂMICOS -->
+<div style="margin-top:20px;">
+  <div style="font-size:18px; font-weight:800; margin-bottom:10px;">🐷 Meus Cofrinhos</div>
+
+  <!-- FORM PARA CRIAR -->
+  <div style="background:#ffffff; padding:15px; border-radius:12px; margin-bottom:15px;">
+    <input id="nome-cofrinho" placeholder="Nome do cofrinho ex: Viagem, Moto, iPhone" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
+    <input id="meta-cofrinho" type="number" placeholder="Meta ex: 1000" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
+    <input id="emoji-cofrinho" placeholder="Emoji ex: 🏍️ ✈️ 💰" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
+    <button onclick="criarCofrinho()" style="width:100%; padding:12px; background:#22c55e; border:none; border-radius:8px; font-weight:800; color:white;">+ Criar Cofrinho</button>
+  </div>
+
+  <!-- ONDE OS COFRINHOS VÃO APARECER -->
+  <div id="lista-cofrinhos"></div>
+</div>
     <div id="alerta" style="display:none; background:#fff3cd; border:1px solid #ffc107; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#856404;"></div>
     <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
     <div class="box"><h3>📊 Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94a3b8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
@@ -242,8 +246,20 @@ body > div, .container, #app, .app, main, .wrapper, .content{
   </div>
   <p id="alertaMeta" style="font-weight:700; margin-top:6px;"></p>
 </div>
-    <div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><input id="categoria" placeholder="Categoria - Ex: Alimentação"><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
-    <div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
+<div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><select id="categoria" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; background:white;">
+  <option value="Alimentação">🍔 Alimentação</option>
+  <option value="Lazer">🎮 Lazer</option>
+  <option value="Mercado">🛒 Mercado</option>
+  <option value="Transporte">🚌 Transporte</option>
+  <option value="Moradia">🏠 Moradia</option>
+  <option value="Saúde">💊 Saúde</option>
+  <option value="Educação">📚 Educação</option>
+  <option value="Investimento">📈 Investimento</option>
+  <option value="Fundo de Emergência">🆘 Fundo de Emergência</option>
+  <option value="Porquinho">🐷 Porquinho</option>
+  <option value="Outros">✨ Outros</option>
+</select><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
+<div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
 
     <!-- CORRIGIDO: faltava essa seção inteira -->
     <div class="box"><h3>📋 Extrato</h3>
@@ -269,17 +285,10 @@ body > div, .container, #app, .app, main, .wrapper, .content{
 <button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">📤 Importar extrato (CSV)</button></div>
 <button class="btn-danger" onclick="limpar()">Apagar tudo</button>
     </div>
-
-    <!-- CORRIGIDO: faltava o chat da IA -->
-    <div class="box"><h3>🤖 Pergunte pra IA</h3>
-      <div id="chat" class="chat"></div>
-      <input id="pergunta" placeholder="Ex: Onde estou gastando mais?">
-      <button onclick="perguntar()">Perguntar</button>
-    </div>
   </div>
 </div>
-
 <script>
+
   let promptInstalar = null;
 window.addEventListener('beforeinstallprompt', (e)=>{
   e.preventDefault();
@@ -300,6 +309,7 @@ function mostrarLogin(){
   // Se já tá logado, vai direto pro app, senão mostra o login
   if(uidAtual){
     document.getElementById('telaApp').style.display='block';
+    document.getElementById('btnIA').style.display = 'block';
   } else {
     document.getElementById('telaLogin').style.display='block';
   }
@@ -448,10 +458,34 @@ function adicionar(){
   const desc = el("desc")?.value||""; const valor = parseFloat(el("valor")?.value||""); const categoria = el("categoria")?.value||""; const tipo = el("tipo")?.value||"saida";
   if(!desc||!valor||!categoria){ alert("Preencha tudo!"); return; }
   let hoje = new Date();
-let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
-transacoes.push({desc, valor, categoria, tipo, data: dataHoje});
-  if(el("desc")) el("desc").value=""; if(el("valor")) el("valor").value=""; if(el("categoria")) el("categoria").value="";
+  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  transacoes.push({desc, valor, categoria, tipo, data: dataHoje});
+
+  // MAPA: categoria da transação -> nome do cofrinho
+  const mapaCofrinho = {
+    "Fundo de Emergência": ["Fundo de Emergência"],
+    "Porquinho": ["Porquinho", "Cofrinho Geral"],
+    "Investimento": ["Investimento", "Investimentos"],
+    "Investimentos": ["Investimento", "Investimentos"]
+  };
+
+  if(typeof meusCofrinhos !== 'undefined'){
+    let nomesParaProcurar = mapaCofrinho[categoria] || [categoria];
+    let cof = meusCofrinhos.find(c => nomesParaProcurar.includes(c.nome));
+    if(cof){
+    if(tipo === 'saida') cof.valor = (Number(cof.valor)||0) + valor;
+    else cof.valor = (Number(cof.valor)||0) - valor;
+    } else {
+      console.log("Cofrinho não achado para:", categoria, meusCofrinhos);
+    }
+  }
+
+  if(el("desc")) el("desc").value=""; if(el("valor")) el("valor").value=""; 
+  if(el("categoria")) el("categoria").selectedIndex = 0;
   salvar();
+  if(typeof salvarERenderizar === 'function') salvarERenderizar();
+  if(typeof atualizarGrafico === 'function') atualizarGrafico();
+  if(typeof renderizar === 'function') renderizar();
 }
 function limpar(){ if(confirm("Apagar tudo?")){ transacoes=[]; salvar(); } }
 function excluir(i){
@@ -596,7 +630,7 @@ function render(){
   }
   qtd++; totalFiltro += Number(t.valor)||0;
   let dataMostra = t.data ? " • " + t.data.split("-").reverse().join("/") : "";
-  html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><div style="text-align:right"><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Number(t.valor).toFixed(2)+'</b><br><button onclick="editar('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#3b82f6;">✏️ Editar</button> <button onclick="excluir('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#ef4444;">🗑️</button></div></div>';
+  html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><div style="text-align:right"><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Math.abs(Number(t.valor)).toFixed(2)+'</b><br><button onclick="editar('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#3b82f6;">✏️ Editar</button> <button onclick="excluir('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#ef4444;">🗑️</button></div></div>';
 }
   setHTML("lista", html);
   setText("totalFiltrado", qtd + " resultado(s) • Total filtrado: R$ " + totalFiltro.toFixed(2));
@@ -648,6 +682,156 @@ transacoes.forEach(t => {
 }
 
 atualizarMeta();
+let salvo = localStorage.getItem('meusCofrinhos');
+
+let meusCofrinhos;
+if (salvo) {
+  meusCofrinhos = JSON.parse(salvo);
+} else {
+  // PRIMEIRA VEZ ABRINDO O APP - JÁ VEM COM 3 PRONTOS
+  meusCofrinhos = [
+    { nome: 'Fundo de Emergência', meta: 1000, emoji: '🚨', valor: 0 },
+    { nome: 'Investimentos', meta: 2000, emoji: '📈', valor: 0 },
+    { nome: 'Cofrinho Geral', meta: 500, emoji: '🐷', valor: 0 }
+  ];
+  localStorage.setItem('meusCofrinhos', JSON.stringify(meusCofrinhos));
+}
+
+function criarCofrinho() {
+  let nome = document.getElementById('nome-cofrinho').value;
+  let meta = parseFloat(document.getElementById('meta-cofrinho').value);
+  let emoji = document.getElementById('emoji-cofrinho').value || '🐷';
+
+  if (!nome || !meta) { alert('Preenche o nome e a meta!'); return; }
+
+  meusCofrinhos.push({ nome, meta, emoji, valor: 0 });
+  salvarERenderizar();
+
+  document.getElementById('nome-cofrinho').value = '';
+  document.getElementById('meta-cofrinho').value = '';
+  document.getElementById('emoji-cofrinho').value = '';
+}
+
+function adicionarValor(index) {
+  let valor = parseFloat(prompt('Quanto quer guardar?'));
+  if (!valor || valor <= 0) return;
+  meusCofrinhos[index].valor += valor;
+
+  // Cria transação pra aparecer no gráfico também
+  let nomeCofrinho = meusCofrinhos[index].nome;
+  // Converte nome do cofrinho pra categoria do gráfico
+  let categoriaGrafico = nomeCofrinho;
+  if(nomeCofrinho === 'Cofrinho Geral') categoriaGrafico = 'Porquinho';
+  if(nomeCofrinho === 'Investimentos') categoriaGrafico = 'Investimento';
+
+  let hoje = new Date();
+  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  transacoes.push({desc: 'Guardar em ' + nomeCofrinho, valor: valor, categoria: categoriaGrafico, tipo: 'saida', data: dataHoje});
+
+  salvarERenderizar();
+  if(typeof salvar === 'function') salvar();
+  if(typeof atualizarGrafico === 'function') atualizarGrafico();
+}
+
+function tirarValor(index) {
+  let valor = parseFloat(prompt('Quanto quer resgatar?'));
+  if (!valor || valor <= 0) return;
+  meusCofrinhos[index].valor -= valor;
+  if (meusCofrinhos[index].valor < 0) meusCofrinhos[index].valor = 0;
+
+  // Cria transação pra aparecer no gráfico também (como entrada, dinheiro voltando)
+  let nomeCofrinho = meusCofrinhos[index].nome;
+  let categoriaGrafico = nomeCofrinho;
+  if(nomeCofrinho === 'Cofrinho Geral') categoriaGrafico = 'Porquinho';
+  if(nomeCofrinho === 'Investimentos') categoriaGrafico = 'Investimento';
+
+  let hoje = new Date();
+  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+transacoes.push({desc: 'Resgatar de ' + nomeCofrinho, valor: -valor, categoria: categoriaGrafico, tipo: 'saida', data: dataHoje});
+  salvarERenderizar();
+  if(typeof salvar === 'function') salvar();
+  if(typeof atualizarGrafico === 'function') atualizarGrafico();
+}
+
+function excluirCofrinho(index) {
+  if (confirm('Excluir esse cofrinho?')) {
+    meusCofrinhos.splice(index, 1);
+    salvarERenderizar();
+  }
+}
+
+function salvarERenderizar() {
+  localStorage.setItem('meusCofrinhos', JSON.stringify(meusCofrinhos));
+  let lista = document.getElementById('lista-cofrinhos');
+  lista.innerHTML = '';
+
+  meusCofrinhos.forEach((c, i) => {
+    let pct = Math.min((c.valor / c.meta) * 100, 100);
+    lista.innerHTML += `
+    <div style="background:#ffffff; padding:15px; border-radius:12px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between;">
+        <b>${c.emoji} ${c.nome}</b>
+        <span style="color:#ef4444; cursor:pointer;" onclick="excluirCofrinho(${i})">🗑️</span>
+      </div>
+      <div style="font-size:13px; margin:5px 0;">R$ ${c.valor.toFixed(2)} de R$ ${c.meta.toFixed(2)} - ${pct.toFixed(0)}%</div>
+      <div style="background:#333; height:10px; border-radius:10px; margin:8px 0;">
+        <div style="background:#22c55e; height:10px; width:${pct}%; border-radius:10px;"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button onclick="adicionarValor(${i})" style="flex:1; padding:10px; background:#22c55e; border:none; border-radius:8px; color:white; font-weight:700;">+ Guardar</button>
+        <button onclick="tirarValor(${i})" style="flex:1; padding:10px; background:#444; border:none; border-radius:8px; color:white;">- Resgatar</button>
+      </div>
+    </div>`;
+  });
+}
+
+salvarERenderizar();
+</script>
+<button id="btnIA" onclick="abrirIA()" style="display:none; position:fixed; bottom:20px; right:20px; width:60px; height:60px; border-radius:50%; font-size:28px; border:none; cursor:pointer; background:#6366f1; color:#fff; box-shadow:0 4px 15px rgba(0,0,0,.4); z-index:999;">🤖</button>
+  <div class="box" id="boxIA" style="display:none; position:fixed; bottom:90px; right:20px; width:300px; max-width:calc(100vw - 40px); z-index:99999; box-shadow:0 4px 20px rgba(0,0,0,.4); background:#fff;">
+  <h3>🤖 Pergunte pra IA</h3>
+  <input id="perguntaIA" placeholder="Ex: quanto gastei com lanche?" style="width:100%; margin-bottom:8px;">
+  <button onclick="perguntarIA()" style="width:100%;">Perguntar</button>
+  <div id="respostaIA" style="margin-top:10px;"></div>
+</div>
+<script>
+function abrirIA(){
+  const box = document.getElementById('boxIA');
+  box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
+}
+</script>
+<script>
+function perguntarIA(){
+  const pergunta = document.getElementById('perguntaIA').value.toLowerCase();
+  const resp = document.getElementById('respostaIA');
+
+  // lê as categorias direto da tela: ex "Lazer - R$ 111"
+  const texto = document.body.innerText;
+  const regex = /([A-Za-zÀ-ú ]+)\s*-\s*R\$\s*([\d.,]+)/g;
+  let m, cats = [];
+  while((m = regex.exec(texto)) !== null){
+    cats.push({nome: m[1].trim(), valor: parseFloat(m[2].replace('.','').replace(',','.'))});
+  }
+  // tira duplicados, fica só com o último de cada categoria
+  let mapa = {};
+  cats.forEach(c => mapa[c.nome.toLowerCase()] = c.valor);
+
+  if(pergunta.includes('onde') || pergunta.includes('mais')){
+    let maior = '', maiorVal = 0;
+    for(let k in mapa){ if(mapa[k] > maiorVal){ maiorVal = mapa[k]; maior = k; } }
+    resp.innerHTML = maior ? `Você gastou mais com <b>${maior}</b>: <b>R$ ${maiorVal.toFixed(2)}</b>` : 'Não achei categorias na tela.';
+    return;
+  }
+  // quanto gastei com X
+  for(let k in mapa){
+    if(pergunta.includes(k)){
+      resp.innerHTML = `Você gastou <b>R$ ${mapa[k].toFixed(2)}</b> com <b>${k}</b>.`;
+      return;
+    }
+  }
+  resp.innerHTML = 'Pergunta ex: "onde gastei mais?" ou "quanto gastei com lazer?"';
+}
+</script>
 </script>
 </body>
 </html>
