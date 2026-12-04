@@ -1,850 +1,311 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0A1A3A">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LevelUP">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LevelUP Finanças📈💰 - v5 Login</title>
+<title>LevelUP Finanças 📈💰</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#EFF6FF 40%,#F8FAFC 100%);color:#0F172A;padding:16px;min-height:100vh}
-.container{max-width:480px;margin:auto}
-h1,h2,h3{font-family:'Poppins',sans-serif;letter-spacing:-0.5px}
-h1{font-size:26px;font-weight:800}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:16px;border-radius:20px;border:1px solid #DBEAFE;box-shadow:0 8px 20px rgba(59,130,246,0.08)}
-.card small{color:#64748B;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.5px}.card b{display:block;font-size:20px;margin-top:6px;font-family:'Poppins',sans-serif}
-.saldo{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;border:none;box-shadow:0 10px 25px rgba(22,163,74,0.25)}
-.box{background:rgba(255,255,255,0.9);padding:18px;border-radius:20px;margin-bottom:14px;border:1px solid #DBEAFE;box-shadow:0 8px 20px rgba(59,130,246,0.08)}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1.5px solid #BFDBFE;background:#fff;color:#0F172A;outline:none;font-family:'Inter',sans-serif;font-size:15px}
-input:focus{border-color:#3B82F6;box-shadow:0 0 0 3px #DBEAFE}
-button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#22C55E,#16A34A);font-weight:800;cursor:pointer;color:#fff;font-family:'Poppins',sans-serif;letter-spacing:0.3px;box-shadow:0 8px 18px rgba(22,163,74,0.2)}
-.btn-sec{background:#fff;color:#0F172A;border:1.5px solid #BFDBFE;margin-top:8px;box-shadow:none}
-.btn-danger{background:transparent;color:#DC2626;border:1px solid #FCA5A5;margin-top:10px;box-shadow:none}
-.item{display:flex;justify-content:space-between;background:#EFF6FF;padding:13px;border-radius:14px;margin:6px 0;border:1px solid #DBEAFE}
-.entrada{color:#16A34A;font-weight:700}.saida{color:#DC2626;font-weight:700}
+body{margin:0;font-family:'Inter',sans-serif;background:#000;color:#fff;padding:16px;min-height:100vh}
+.container{max-width:1100px;margin:auto}
+h1,h2,h3{font-family:'Poppins',sans-serif;letter-spacing:-.5px;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#111;border:1px solid #222;padding:16px;border-radius:18px}
+.card small{color:#94A3B8;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+.card b{display:block;font-size:20px;margin-top:6px}
+.saldo{background:linear-gradient(135deg,#00D4FF,#0090FF)!important;color:#000!important;box-shadow:0 0 30px rgba(0,212,255,.35)}
+.saldo *, .saldo b, .saldo small{color:#000!important}
+.box{background:#111!important;border:1px solid #222!important;padding:18px;border-radius:18px;margin-bottom:14px;color:#fff!important}
+.box h3,.box p,.box span{color:#fff}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #333;background:#1A1A1A;color:#fff;outline:none;font-size:15px}
+input:focus{border-color:#00D4FF;box-shadow:0 0 0 3px rgba(0,212,255,.3)}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#00D4FF;font-weight:800;cursor:pointer;color:#000}
+.btn-sec{background:#1F1F1F!important;color:#00D4FF!important;border:1px solid #00D4FF!important}
+.btn-danger{background:transparent!important;color:#FF4D6D!important;border:1px solid #FF4D6D!important}
+.item{display:flex;justify-content:space-between;background:#1A1A1A;padding:13px;border-radius:14px;margin:6px 0}
+.entrada{color:#00D4FF!important;font-weight:700}.saida{color:#FF4D6D!important;font-weight:700}
 .legenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
 .legenda span{display:flex;align-items:center;gap:5px}
 .bolinha{width:12px;height:12px;border-radius:50%;display:inline-block}
-.status{font-size:12px;padding:6px 12px;border-radius:20px;display:inline-block;font-weight:700}
-.online{background:#DCFCE7;color:#16A34A}.offline{background:#FEE2E2;color:#DC2626}
+.status{font-size:12px;padding:6px 12px;border-radius:20px;font-weight:700}
+.online{background:#003A2E;color:#00D4FF}.offline{background:#3A0A12;color:#FF4D6D}
 .chat{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .msg{padding:12px 14px;border-radius:16px;max-width:90%;line-height:1.5;white-space:pre-wrap}
-.msg-user{background:#3B82F6;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg-ia{background:#fff;align-self:flex-start;border:1px solid #DBEAFE;border-bottom-left-radius:4px}
-#telaBoasVindas{display:block}
-/* CORREÇÃO DO NOME */
-h1,h2,h3,p,span,div,small,label{ color:#244ca3 !important; }
-.saldo *, .saldo b, .saldo small{ color:#fff !important; }
-button, .msg-user{ color:#fff !important; }
-.entrada{ color:#16A34A !important; }
-.saida{ color:#DC2626 !important; }
-
-/* ESPALHAR CONTEÚDO */
-.container{ max-width:1100px !important; padding:0 24px !important; }
-.cards{ grid-template-columns:repeat(4,1fr) !important; gap:16px !important; }
-.box{ padding:24px !important; }
-h1{ font-size:32px !important; }
-
-@media (max-width:700px){
-  .container{ max-width:100% !important; padding:0 12px !important; }
-  .cards{ grid-template-columns:1fr 1fr !important; }
-  h1{ font-size:26px !important; }
-}
-/* FUNDO AZUL CLARO NEON */
-body{
-  background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 30%, #7DF9FF 60%, #A5F3FC 100%) !important;
-  background-attachment: fixed !important;
-}
-.container{ max-width:1100px !important; }
-.card{
-  background: rgba(255,255,255,0.92) !important;
-  border: 1px solid #67E8F9 !important;
-  box-shadow: 0 0 20px rgba(0,229,255,0.45), 0 8px 20px rgba(0,0,0,0.08) !important;
-}
-.box{
-  background: rgba(255,255,255,0.92) !important;
-  border: 1px solid #67E8F9 !important;
-  box-shadow: 0 0 25px rgba(0,229,255,0.4), 0 8px 20px rgba(0,0,0,0.08) !important;
-}
-h1,h2,h3,p,span,div,small,label{ color:#082F49 !important; }
-.saldo *, .saldo b, .saldo small{ color:#fff !important; }
-button{ box-shadow: 0 0 18px rgba(34,197,94,0.55) !important; }
-.item{ border:1px solid #67E8F9 !important; background:#F0FDFF !important; }
-input,select{ border:1.5px solid #22D3EE !important; }
-input:focus{ box-shadow: 0 0 0 3px rgba(34,211,238,0.4) !important; border-color:#06B6D4 !important; }
-/* CONSERTAR BOTÕES QUE SUMIRAM */
-button{ color:#fff !important; }
-.btn-sec{
-  background:#fff !important;
-  color:#082F49 !important;
-  border:1.5px solid #22D3EE !important;
-  box-shadow:none !important;
-}
-.btn-danger{
-  background:#fff !important;
-  color:#DC2626 !important;
-  border:1.5px solid #FCA5A5 !important;
-  box-shadow:none !important;
-}
-
-/* Texto do Olá pra aparecer no fundo escuro */
-h2, .saudacao{
-  color: #fff !important;
-}
-/* BALÕES TRANSPARENTES - EFEITO VIDRO */
-.card, .box, .painel, .container > div{
-  background: rgba(255, 255, 255, 0.15) !important;
-  backdrop-filter: blur(15px) !important;
-  -webkit-backdrop-filter: blur(15px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.25) !important;
-  color: #fff !important;
-}
-
-/* Textos dentro dos balões ficam brancos */
-.card h3, .card p, .card span, .card div,
-.box h3, .box p, .box span{
-  color: #fff !important;
-}
-/* Mantém os valores coloridos */
-.card span[style*="green"], .card .verde{ color: #4ADE80 !important; }
-.card span[style*="red"], .card .vermelho{ color: #F87171 !important; }
-
-/* NOME LÁ EM CIMA BEM VISÍVEL */
-h2, h2 b, h2 span, h2 strong, .nome, #nomeUsuario{
-  color: #fff !important;
-  text-shadow: 0 0 15px #00E5FF, 0 0 30px #00E5FF !important;
-  font-weight: 800 !important;
-}
-h2{
-  color: #E0F2FE !important;
-}
-/* TIRAR BORDA BRANCA DO QUADRADO GRANDE */
-.container, .app, main, .wrapper, .painel-principal{
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-  background: transparent !important;
-}
-/* REMOVER BORDA DA DIREITA - FORÇADO */
-body > div, .container, #app, .app, main, .wrapper, .content{
-  border: none !important;
-  border-right: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* Tira a borda de todos os balões também, se quiser tudo limpo */
-.box{
-  border: none !important;
-}
-#chat{ display:flex; flex-direction:column; gap:8px; }
-#chat div{ background:#1e293b; padding:10px 12px; border-radius:12px; }
-#chat b{ color:#a5b4fc; }
-#btnIA{
-  position:fixed; bottom:20px; right:20px;
-  width:60px; height:60px; border-radius:50%;
-  font-size:28px; border:none; cursor:pointer;
-  background:#6366f1; color:#fff;
-  box-shadow:0 4px 15px rgba(0,0,0,.4); z-index:999;
-}
-#boxIA{
-  position:fixed; bottom:90px; right:20px;
-  width:300px; max-width:calc(100vw - 40px);
-  z-index:999; box-shadow:0 4px 20px rgba(0,0,0,.4);
-}
-</style>
+.msg-user{background:#00D4FF;color:#000;align-self:flex-end}
+.msg-ia{background:#1A1A1A;align-self:flex-start;border:1px solid #333;color:#fff}
+#btnIA{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;font-size:28px;border:none;cursor:pointer;background:#00D4FF;color:#000;box-shadow:0 0 20px rgba(0,212,255,.4);z-index:999}
+#boxIA{position:fixed;bottom:90px;right:20px;width:300px;max-width:calc(100vw - 40px);z-index:99999;box-shadow:0 4px 20px rgba(0,0,0,.4);background:#111!important}
+@media(max-width:700px){.container{padding:0 12px}.cards{grid-template-columns:1fr 1fr}h1{font-size:26px!important}}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#94a3b8">
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </head>
 <body>
 <div class="container">
   <div id="telaBoasVindas">
-  <div style="text-align:center;padding:20px 0">
-    <div style="font-size:64px">💰</div>
-    <h1 style="font-size:28px">LevelUP Finanças📈💰<span style="color:#97dcf7"></span></h1>
-    <p style="color:#97dcf7">Controle seu dinheiro, veja pra onde ele vai e receba dicas da IA.</p>
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:64px">💰</div>
+      <h1 style="font-size:28px">LevelUP Finanças</h1>
+      <p style="color:#94A3B8">Controle seu dinheiro, veja pra onde ele vai e receba dicas da IA.</p>
+    </div>
+    <div class="box" style="text-align:center">
+      <h3>Instale como App</h3>
+      <p style="font-size:14px;color:#94A3B8">Fica na tela inicial, abre igual app de banco.</p>
+      <button id="btnInstalar" onclick="instalarApp()">INSTALAR APP AGORA</button>
+      <p id="textoInstalar" style="font-size:12px;color:#94A3B8;margin-top:8px">No iPhone: Compartilhar > Adicionar à Tela de Início</p>
+    </div>
+    <button onclick="mostrarLogin()">Já tenho conta - Entrar</button>
+    <button onclick="esqueciSenha()" style="background:none;border:none;color:#00D4FF;cursor:pointer;margin-top:8px;font-size:13px">Esqueci minha senha</button>
+    <button class="btn-sec" onclick="mostrarLogin()">Criar nova conta</button>
   </div>
-  <div class="box" style="text-align:center">
-    <h3>📱 Instale como App</h3>
-    <p style="color:#97dcf7;font-size:14px">Fica na tela inicial, abre igual app de banco, sem precisar abrir o navegador.</p>
-    <button id="btnInstalar" onclick="instalarApp()">⬇️ INSTALAR APP AGORA</button>
-    <p id="textoInstalar" style="font-size:12px;color:#94a3b8;margin-top:8px">No iPhone: Compartilhar > Adicionar à Tela de Início</p>
-  </div>
-  <button onclick="mostrarLogin()">Já tenho conta - Entrar →</button>
-  <button type="button" onclick="esqueciSenha()" style="background:none; border:none; color:#6366f1; cursor:pointer; margin-top:8px; font-size:13px;">Esqueci minha senha</button>
-  <button class="btn-sec" onclick="mostrarLogin()">Criar nova conta</button>
-</div>
-  <div id="telaLogin">
-    <h1>LevelUP Finanças📈💰</h1>
-    
-    <div class="box"><h3>🔐 Entrar</h3>
+
+  <div id="telaLogin" style="display:none">
+    <h1>LevelUP Finanças</h1>
+    <div class="box"><h3>Entrar</h3>
       <input type="text" id="nomeInput" placeholder="Seu nome">
-<input type="text" id="sobrenomeInput" placeholder="Seu sobrenome">
+      <input type="text" id="sobrenomeInput" placeholder="Seu sobrenome">
       <input id="email" type="email" placeholder="Seu e-mail">
       <input id="senha" type="password" placeholder="Sua senha (mín. 6 dígitos)">
       <button onclick="entrar()">Entrar</button>
       <button class="btn-sec" onclick="criarConta()">Criar nova conta</button>
-      <p id="erroLogin" style="color:#f87171;font-size:13px"></p>
+      <p id="erroLogin" style="color:#FF4D6D;font-size:13px"></p>
     </div>
   </div>
 
   <div id="telaApp" style="display:none">
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:15px;">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div style="width:52px; height:52px; background:#22c55e; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:28px;">💰</div>
-        <div style="font-size:17px; font-weight:800; white-space:nowrap;">LevelUP Finanças📈💰</div>
-      </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:15px">
+      <div style="width:52px;height:52px;background:#00D4FF;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px">💰</div>
+      <div style="font-size:17px;font-weight:800">LevelUP Finanças</div>
     </div>
-    <p style="color:#94a3b8; font-size:18px;">Olá, <b id="nomeUsuario" style="color:#090152">Renato Gabriel</b> 👋 <span id="status" class="status offline">● Conectando...</span></p>
+    <p style="font-size:18px">Olá, <b id="nomeUsuario">Renato Gabriel</b> <span id="status" class="status offline">Conectando...</span></p>
     <button class="btn-sec" onclick="sair()" style="width:auto;padding:8px 14px">Sair</button>
-    <div class="cards">
-      <div class="card saldo" style="background:linear-gradient(135deg,#22c55e,#15803d);border:none; box-shadow:0 10px 25px rgba(34,197,94,0.35); padding:20px;"><small style="color:rgba(255,255,255,0.85);font-size:12px; letter-spacing:1px; font-weight:700;">SALDO ATUAL</small><b id="saldo" style="color:#fff;font-size:22px;white-space:nowrap; font-weight:900; margin-top:4px;">R$ 0</b></div>
-      <div class="card"><small>Entradas</small><b id="entradas" style="color:#22c55e">R$ 0</b></div>
-      <div class="card"><small>Saídas</small><b id="saidas" style="color:#f87171">R$ 0</b></div>
+
+    <div class="cards" style="margin-top:14px">
+      <div class="card saldo"><small>SALDO ATUAL</small><b id="saldo">R$ 0</b></div>
+      <div class="card"><small>Entradas</small><b id="entradas" style="color:#00D4FF">R$ 0</b></div>
+      <div class="card"><small>Saídas</small><b id="saidas" style="color:#FF4D6D">R$ 0</b></div>
     </div>
-    <!-- COFRINHOS DINÂMICOS -->
-<div style="margin-top:20px;">
-  <div style="font-size:18px; font-weight:800; margin-bottom:10px;">🐷 Meus Cofrinhos</div>
 
-  <!-- FORM PARA CRIAR -->
-  <div style="background:#ffffff; padding:15px; border-radius:12px; margin-bottom:15px;">
-    <input id="nome-cofrinho" placeholder="Nome do cofrinho ex: Viagem, Moto, iPhone" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
-    <input id="meta-cofrinho" type="number" placeholder="Meta ex: 1000" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
-    <input id="emoji-cofrinho" placeholder="Emoji ex: 🏍️ ✈️ 💰" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:8px;">
-    <button onclick="criarCofrinho()" style="width:100%; padding:12px; background:#22c55e; border:none; border-radius:8px; font-weight:800; color:white;">+ Criar Cofrinho</button>
-  </div>
+    <div style="margin-top:20px">
+      <div style="font-size:18px;font-weight:800;margin-bottom:10px">Meus Cofrinhos</div>
+      <div class="box">
+        <input id="nome-cofrinho" placeholder="Nome do cofrinho ex: Viagem, Moto">
+        <input id="meta-cofrinho" type="number" placeholder="Meta ex: 1000">
+        <input id="emoji-cofrinho" placeholder="Emoji ex: 🏍️ ✈️ 💰">
+        <button onclick="criarCofrinho()">+ Criar Cofrinho</button>
+      </div>
+      <div id="lista-cofrinhos"></div>
+    </div>
 
-  <!-- ONDE OS COFRINHOS VÃO APARECER -->
-  <div id="lista-cofrinhos"></div>
-</div>
-    <div id="alerta" style="display:none; background:#fff3cd; border:1px solid #ffc107; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#856404;"></div>
-    <div id="previsao" style="display:none; background:#e8f5e9; border:1px solid #4caf50; padding:12px; border-radius:10px;margin:10px 0; font-weight:bold; color:#2e7d32;"></div>
-    <div class="box"><h3>📊 Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94a3b8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
-    <div class="box">
-  <h3>🎯 Meta do mês</h3>
-  <p style="font-size:13px; color:#666;">Quanto você quer gastar no máximo esse mês?</p>
-  <input id="inputMeta" type="number" placeholder="Ex: 2000" style="width:120px;">
-  <button onclick="salvarMeta()">Salvar meta</button>
-  <p id="textoMeta" style="margin-top:8px;"></p>
-  <div style="background:#eee; height:14px; border-radius:10px; overflow:hidden;">
-    <div id="barraMeta" style="height:100%; width:0%; background:#2ecc71; transition:0.5s;"></div>
-  </div>
-  <p id="alertaMeta" style="font-weight:700; margin-top:6px;"></p>
-</div>
-<div class="box"><h3>➕ Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><select id="categoria" style="width:100%; padding:12px; border-radius:12px; border:1px solid #ddd; background:white;">
-  <option value="Alimentação">🍔 Alimentação</option>
-  <option value="Lazer">🎮 Lazer</option>
-  <option value="Mercado">🛒 Mercado</option>
-  <option value="Transporte">🚌 Transporte</option>
-  <option value="Moradia">🏠 Moradia</option>
-  <option value="Saúde">💊 Saúde</option>
-  <option value="Educação">📚 Educação</option>
-  <option value="Investimento">📈 Investimento</option>
-  <option value="Fundo de Emergência">🆘 Fundo de Emergência</option>
-  <option value="Porquinho">🐷 Porquinho</option>
-  <option value="Outros">✨ Outros</option>
-</select><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
-<div class="box"><h3>💡 Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
+    <div id="alerta" style="display:none;background:#FFF3CD;border:1px solid #FFC107;padding:12px;border-radius:10px;margin:10px 0;font-weight:bold;color:#856404"></div>
+    <div id="previsao" style="display:none;background:#E8F5E9;border:1px solid #4CAF50;padding:12px;border-radius:10px;margin:10px 0;font-weight:bold;color:#2E7D32"></div>
 
-    <!-- CORRIGIDO: faltava essa seção inteira -->
-    <div class="box"><h3>📋 Extrato</h3>
-      <input id="busca" placeholder="🔍 Buscar por descrição ou categoria..." oninput="render()">
-<div style="display:flex; gap:8px; margin:6px 0;">
-  <select id="filtroMes" onchange="render()" style="flex:1">
-    <option value="todos">📅 Todos os meses</option>
-    <option value="2026-11">Novembro 2026</option>
-    <option value="2026-12">Dezembro 2026</option>
-    <option value="2027-01">Janeiro 2027</option>
-  </select>
-  <select id="filtroTipo" onchange="render()" style="flex:1">
-    <option value="todos">Todos</option>
-    <option value="entrada">Entradas</option>
-    <option value="saida">Saídas</option>
-  </select>
-</div>
-<p id="totalFiltrado" style="font-size:13px; color:#94a3b8; margin:4px 0;"></p>
+    <div class="box"><h3>Gastos por categoria</h3><div style="max-width:280px;margin:0 auto"><canvas id="grafico"></canvas></div><div id="legenda" class="legenda"></div><p id="semDados" style="color:#94A3B8;display:none">Adicione uma saída pra ver o gráfico.</p></div>
+
+    <div class="box"><h3>Meta do mês</h3><p style="font-size:13px;color:#94A3B8">Quanto você quer gastar no máximo esse mês?</p><input id="inputMeta" type="number" placeholder="Ex: 2000" style="width:120px"><button onclick="salvarMeta()">Salvar meta</button><p id="textoMeta" style="margin-top:8px"></p><div style="background:#333;height:14px;border-radius:10px;overflow:hidden"><div id="barraMeta" style="height:100%;width:0%;background:#00D4FF;transition:.5s"></div></div><p id="alertaMeta" style="font-weight:700;margin-top:6px"></p></div>
+
+    <div class="box"><h3>Nova transação</h3><input id="desc" placeholder="Ex: iFood, Salário" oninput="autoCategorizar()"><input id="valor" type="number" placeholder="Valor - Ex: 85"><select id="categoria"><option value="Alimentação">Alimentação</option><option value="Lazer">Lazer</option><option value="Mercado">Mercado</option><option value="Transporte">Transporte</option><option value="Moradia">Moradia</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Investimento">Investimento</option><option value="Fundo de Emergência">Fundo de Emergência</option><option value="Porquinho">Porquinho</option><option value="Outros">Outros</option></select><select id="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><button onclick="adicionar()">Adicionar</button></div>
+
+    <div class="box"><h3>Dicas Financeiras</h3><p id="dicaTexto">Clique para receber uma dica pra economizar.</p><button onclick="gerarDica()">Ver minha dica</button></div>
+
+    <div class="box"><h3>Extrato</h3>
+      <input id="busca" placeholder="Buscar por descrição ou categoria..." oninput="render()">
+      <div style="display:flex;gap:8px;margin:6px 0">
+        <select id="filtroMes" onchange="render()" style="flex:1"><option value="todos">Todos os meses</option><option value="2026-11">Novembro 2026</option><option value="2026-12">Dezembro 2026</option><option value="2027-01">Janeiro 2027</option></select>
+        <select id="filtroTipo" onchange="render()" style="flex:1"><option value="todos">Todos</option><option value="entrada">Entradas</option><option value="saida">Saídas</option></select>
+      </div>
+      <p id="totalFiltrado" style="font-size:13px;color:#94A3B8"></p>
       <div id="lista"></div>
-      
-      <div style="display:flex;gap:10px"></div><button class="btn-sec" onclick="exportarCSV()">📥 Exportar extrato pra Excel (CSV)</button>
-<input type="file" id="arquivoCSV" accept=".csv" style="display:none" onchange="importarCSV(event)">
-<button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">📤 Importar extrato (CSV)</button></div>
-<button class="btn-danger" onclick="limpar()">Apagar tudo</button>
+      <button class="btn-sec" onclick="exportarCSV()">Exportar extrato pra Excel (CSV)</button>
+      <input type="file" id="arquivoCSV" accept=".csv" style="display:none" onchange="importarCSV(event)">
+      <button class="btn-sec" onclick="document.getElementById('arquivoCSV').click()">Importar extrato (CSV)</button>
     </div>
+    <button class="btn-danger" onclick="limpar()">Apagar tudo</button>
   </div>
 </div>
-<script>
 
-  let promptInstalar = null;
-window.addEventListener('beforeinstallprompt', (e)=>{
-  e.preventDefault();
-  promptInstalar = e;
-  document.getElementById('textoInstalar').innerText = "Pronto! Clica no botão verde pra instalar.";
-});
-async function instalarApp(){
-  if(promptInstalar){
-    promptInstalar.prompt();
-    await promptInstalar.userChoice;
-    promptInstalar = null;
-  } else {
-    alert("No Android: menu ⋮ > Instalar app / Adicionar à tela inicial\nNo iPhone: Compartilhar > Adicionar à Tela de Início");
-  }
-}
-function mostrarLogin(){
-  document.getElementById('telaBoasVindas').style.display='none';
-  // Se já tá logado, vai direto pro app, senão mostra o login
-  if(uidAtual){
-    document.getElementById('telaApp').style.display='block';
-    document.getElementById('btnIA').style.display = 'block';
-  } else {
-    document.getElementById('telaLogin').style.display='block';
-  }
-}
-// Esconde o login no começo, mostra a capa
-document.getElementById('telaLogin').style.display='none';
-const GEMINI_KEY = "AQ.Ab8RN6JnI0X5MDo1XI4D584wVHlpd5JYLoK6NphleEuilYba1g";
+<button id="btnIA" onclick="abrirIA()" style="display:none">🤖</button>
+<div class="box" id="boxIA" style="display:none">
+  <h3>Pergunte pra IA</h3>
+  <div id="chat" class="chat"></div>
+  <input id="pergunta" placeholder="Ex: quanto gastei com lanche?">
+  <button onclick="perguntar()">Perguntar</button>
+</div>
+
+<script>
+let promptInstalar=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();promptInstalar=e;document.getElementById('textoInstalar').innerText="Pronto! Clica no botão pra instalar."});
+async function instalarApp(){if(promptInstalar){promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null}else{alert("No Android: menu > Instalar app\nNo iPhone: Compartilhar > Adicionar à Tela de Início")}}
+function mostrarLogin(){document.getElementById('telaBoasVindas').style.display='none';if(uidAtual){mostrarApp()}else{document.getElementById('telaLogin').style.display='block'}}
+function mostrarApp(){document.getElementById('telaBoasVindas').style.display='none';document.getElementById('telaLogin').style.display='none';document.getElementById('telaApp').style.display='block';document.getElementById('btnIA').style.display='block'}
+function esqueciSenha(){let e=prompt("Digite seu e-mail pra recuperar:");if(e){firebase.auth().sendPasswordResetEmail(e).then(()=>alert("Link enviado!")).catch(()=>alert("E-mail não encontrado"))}}
+
+// COLE SUA CHAVE NOVA DO GROQ AQUI - NUNCA COMPARTILHE O ARQUIVO COM A CHAVE
+const GROQ_KEY = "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";
 const firebaseConfig = {
   apiKey: "AIzaSyApo_KV8-V7udeyo1dvseJNM5gcnixwaN8",
   authDomain: "organizador-financeiro-ia.firebaseapp.com",
   projectId: "organizador-financeiro-ia",
   storageBucket: "organizador-financeiro-ia.firebasestorage.app",
   messagingSenderId: "777469234588",
-  appId: "1:777469234588:web:d86d95b1e5e13e7d128c59",
-  measurementId: "G-7NS8G8ZL4Z"
+  appId: "1:777469234588:web:d86d95b1e5e13e7d128c59"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let transacoes = [];
-let unsubscribe = null;
-let uidAtual = null;
+const auth=firebase.auth(); const db=firebase.firestore();
+let transacoes=[]; let unsubscribe=null; let uidAtual=null;
+let meusCofrinhos=[
+  {nome:'Fundo de Emergência',meta:1000,emoji:'🚨',valor:0},
+  {nome:'Investimentos',meta:2000,emoji:'📈',valor:0},
+  {nome:'Cofrinho Geral',meta:500,emoji:'🐷',valor:0}
+];
+function el(id){return document.getElementById(id)}
+function setText(id,t){const e=el(id);if(e)e.innerText=t}
+function setHTML(id,h){const e=el(id);if(e)e.innerHTML=h}
+function normalizar(t){return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function gerarDica(){const d=["Tente guardar 10% do que você ganha antes de gastar.","Cozinhar 3x na semana pode economizar mais de R$ 300 por mês em iFood.","Revise suas assinaturas: cancele o que você não usou nos últimos 15 dias.","Use a regra 50-30-20: 50% contas, 30% lazer, 20% guardar.","Antes de comprar por impulso, espera 24h. 80% das vezes você desiste.","Anotar todo gasto, mesmo de R$ 2, faz você economizar até 20% no mês."];setText("dicaTexto",d[Math.floor(Math.random()*d.length)])}
 
-// Atalho seguro: nunca trava se o elemento não existir
-function el(id){ return document.getElementById(id); }
-function setText(id, txt){ const e = el(id); if(e) e.innerText = txt; }
-function setHTML(id, html){ const e = el(id); if(e) e.innerHTML = html; }
-
-function normalizar(t){ return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
-function gerarDica(){
-  const dicas = [
-    "Tente guardar 10% do que você ganha antes de gastar. O que sobra, você gasta sem culpa.",
-    "Cozinhar 3x na semana pode economizar mais de R$ 300 por mês em iFood.",
-    "Revise suas assinaturas: Netflix, Spotify, apps... Cancele o que você não usou nos últimos 15 dias.",
-    "Use a regra 50-30-20: 50% contas, 30% lazer, 20% guardar.",
-    "Antes de comprar por impulso, espera 24h. Se ainda quiser, compra. 80% das vezes você desiste.",
-    "Anotar todo gasto, mesmo de R$ 2, faz você economizar até 20% no mês sem perceber."
-  ];
-  setText("dicaTexto", dicas[Math.floor(Math.random() * dicas.length)]);
-}
-function detectarCategoria(texto){
-  const t = normalizar(texto);
-  if(t.includes("ifood") || t.includes("mcdonald") || t.includes("pizza") || t.includes("lanche") || t.includes("mercado") || t.includes("padaria") || t.includes("restaurante")) return "alimentacao";
-  if(t.includes("uber") || t.includes("99") || t.includes("gasolina") || t.includes("onibus") || t.includes("metro")) return "transporte";
-  if(t.includes("aluguel") || t.includes("luz") || t.includes("agua") || t.includes("internet") || t.includes("condominio")) return "moradia";
-  if(t.includes("netflix") || t.includes("spotify") || t.includes("cinema") || t.includes("show") || t.includes("jogo")) return "lazer";
-  if(t.includes("farmacia") || t.includes("medico") || t.includes("dentista") || t.includes("exame")) return "saude";
-  if(t.includes("salario") || t.includes("pix") || t.includes("freela")) return "renda";
-  return "";
-}
-function autoCategorizar(){
-  const descEl = el("desc"); const catEl = el("categoria");
-  if(!descEl || !catEl) return;
-  const cat = detectarCategoria(descEl.value);
-  if(cat) catEl.value = cat;
-}
-function lerValorDeTexto(id){
-  const e = el(id); if(!e) return 0;
-  return parseFloat((e.textContent||"").replace(/[^0-9,.-]/g,"").replace(",",".")) || 0;
-}
-function verificarAlerta(){
-  const alertaDiv = el("alerta"); if(!alertaDiv) return;
-  const entradas = lerValorDeTexto("entradas");
-  const saidas = lerValorDeTexto("saidas");
-  if(entradas > 0 && saidas >= entradas * 0.8){
-    alertaDiv.style.display = "block";
-    alertaDiv.textContent = "⚠️ Atenção! Você já gastou " + Math.round(saidas/entradas*100) + "% do que ganhou esse mês!";
-  } else { alertaDiv.style.display = "none"; }
-}
-function preverSaldo(){
-  const prevDiv = el("previsao"); if(!prevDiv) return;
-  const entradas = lerValorDeTexto("entradas");
-  const saidas = lerValorDeTexto("saidas");
-  const hoje = new Date();
-  const diaAtual = hoje.getDate();
-  const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth()+1, 0).getDate();
-  if(saidas <= 0 || diaAtual <= 0) { prevDiv.style.display = "none"; return; }
-  const mediaDiaria = saidas / diaAtual;
-  const gastoPrevisto = mediaDiaria * diasNoMes;
-  const saldoPrevisto = entradas - gastoPrevisto;
-  prevDiv.style.display = "block";
-  prevDiv.textContent = "🔮 Previsão IA: Nesse ritmo, você vai gastar R$ " + gastoPrevisto.toFixed(2) + " até o fim do mês e terminar com R$ " + saldoPrevisto.toFixed(2) + " de saldo.";
-}
+// CORRIGIDO: retorna exatamente igual ao <select>
+function detectarCategoria(texto){const t=normalizar(texto);if(t.includes("ifood")||t.includes("mcdonald")||t.includes("pizza")||t.includes("lanche")||t.includes("padaria")||t.includes("restaurante"))return "Alimentação";if(t.includes("mercado")||t.includes("supermercado"))return "Mercado";if(t.includes("uber")||t.includes("99")||t.includes("gasolina")||t.includes("onibus")||t.includes("metro"))return "Transporte";if(t.includes("aluguel")||t.includes("luz")||t.includes("agua")||t.includes("internet")||t.includes("condominio"))return "Moradia";if(t.includes("netflix")||t.includes("spotify")||t.includes("cinema")||t.includes("show")||t.includes("jogo"))return "Lazer";if(t.includes("farmacia")||t.includes("medico")||t.includes("dentista"))return "Saúde";if(t.includes("salario")||t.includes("pix")||t.includes("freela"))return "Investimento";return ""}
+function autoCategorizar(){const d=el("desc"),c=el("categoria");if(!d||!c)return;const cat=detectarCategoria(d.value);if(cat)c.value=cat}
+function lerValorDeTexto(id){const e=el(id);if(!e)return 0;return parseFloat((e.textContent||"").replace(/[^0-9,.-]/g,"").replace(",","."))||0}
+function verificarAlerta(){const a=el("alerta");if(!a)return;const e=lerValorDeTexto("entradas"),s=lerValorDeTexto("saidas");if(e>0&&s>=e*0.8){a.style.display="block";a.textContent="Atenção! Você já gastou "+Math.round(s/e*100)+"% do que ganhou esse mês!"}else{a.style.display="none"}}
+function preverSaldo(){const p=el("previsao");if(!p)return;const e=lerValorDeTexto("entradas"),s=lerValorDeTexto("saidas");const hoje=new Date();const dia=hoje.getDate();const dias=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate();if(s<=0){p.style.display="none";return}const media=s/dia;const previsto=media*dias;p.style.display="block";p.textContent="Previsão: Nesse ritmo, você vai gastar R$ "+previsto.toFixed(2)+" até o fim do mês e terminar com R$ "+(e-previsto).toFixed(2)+" de saldo."}
 
 auth.onAuthStateChanged((user)=>{
   if(user){
-    uidAtual = user.uid;
-    // Não mostra o app sozinho, espera clicar em Entrar na capa
-    const tl = el("telaLogin"); if(tl) tl.style.display="none";
-    const ta = el("telaApp"); if(ta) ta.style.display="none";
-    // Mostra nome em vez de email
-let nomeSalvo = localStorage.getItem('levelup_nome');
-if(!nomeSalvo){
-  nomeSalvo = 'Renato Gabriel';
-}
-setText("nomeUsuario", nomeSalvo);
-    if(unsubscribe) unsubscribe();
-    unsubscribe = db.collection("usuarios").doc(uidAtual).onSnapshot((doc)=>{
-      transacoes = doc.exists ? (doc.data().lista || []) : [];
-      const st = el("status");
-      if(st){ st.innerText = "● Nuvem ligada"; st.className = "status online"; }
-      render();
-    }, ()=>{ setText("status", "● Erro nuvem"); });
+    uidAtual=user.uid;
+    let nomeSalvo=localStorage.getItem('levelup_nome')||'Renato Gabriel';
+    setText("nomeUsuario",nomeSalvo);
+    if(unsubscribe)unsubscribe();
+    unsubscribe=db.collection("usuarios").doc(uidAtual).onSnapshot((doc)=>{
+      if(doc.exists){transacoes=doc.data().lista||[]; if(doc.data().cofrinhos) meusCofrinhos=doc.data().cofrinhos;}
+      const st=el("status");if(st){st.innerText="Nuvem ligada";st.className="status online"}
+      render(); salvarERenderizar(false);
+    },()=>{setText("status","Erro nuvem")});
   } else {
-    uidAtual = null; transacoes = [];
-    if(unsubscribe) unsubscribe();
-    const tl = el("telaLogin"); if(tl) tl.style.display="block";
-    const ta = el("telaApp"); if(ta) ta.style.display="none";
+    uidAtual=null;transacoes=[];
+    if(unsubscribe)unsubscribe();
+    document.getElementById('telaApp').style.display='none';
+    document.getElementById('btnIA').style.display='none';
+    document.getElementById('telaBoasVindas').style.display='block';
   }
 });
-
-async function entrar(){
-  const nomeDigitado = el("nomeInput")?.value||"".trim();
-const sobrenomeDigitado = el("sobrenomeInput")?.value||"".trim();
-if(nomeDigitado){
-  const completo = (nomeDigitado + ' ' + sobrenomeDigitado).trim();
-  localStorage.setItem('levelup_nome', completo);
-  setText("nomeUsuario", completo);
-}
-  const email = (el("email")?.value||"").trim();
-  const senha = el("senha")?.value||"";
-  try{ await auth.signInWithEmailAndPassword(email, senha); }
-  catch(e){ setText("erroLogin", "E-mail ou senha errados. Se não tem conta, clica em Criar conta nova."); }
-}
-
-async function criarConta(){
-  const nomeDigitado = el("nomeInput")?.value||"".trim();
-const sobrenomeDigitado = el("sobrenomeInput")?.value||"".trim();
-if(nomeDigitado){
-  const completo = (nomeDigitado + ' ' + sobrenomeDigitado).trim();
-  localStorage.setItem('levelup_nome', completo);
-  setText("nomeUsuario", completo);
-}
-  const email = (el("email")?.value||"").trim();
-  const senha = el("senha")?.value||"";
-  if(senha.length < 6){ setText("erroLogin", "A senha precisa ter no mínimo 6 dígitos."); return; }
-  try{ await auth.createUserWithEmailAndPassword(email, senha); }
-  catch(e){ setText("erroLogin", "Não deu pra criar. Esse e-mail já pode existir ou está inválido."); }
-}
-function sair(){ auth.signOut(); }
-function salvar(){
-  if(!uidAtual) return;
-  db.collection("usuarios").doc(uidAtual).set({ lista: transacoes });
-  render();
-}
+async function entrar(){const n=el("nomeInput")?.value.trim()||"";const s=el("sobrenomeInput")?.value.trim()||"";if(n){const c=(n+' '+s).trim();localStorage.setItem('levelup_nome',c);setText("nomeUsuario",c)}const email=(el("email")?.value||"").trim();const senha=el("senha")?.value||"";try{await auth.signInWithEmailAndPassword(email,senha);mostrarApp()}catch(e){setText("erroLogin","E-mail ou senha errados. Se não tem conta, clica em Criar conta nova.")}}
+async function criarConta(){const n=el("nomeInput")?.value.trim()||"";const s=el("sobrenomeInput")?.value.trim()||"";if(n){const c=(n+' '+s).trim();localStorage.setItem('levelup_nome',c);setText("nomeUsuario",c)}const email=(el("email")?.value||"").trim();const senha=el("senha")?.value||"";if(senha.length<6){setText("erroLogin","A senha precisa ter no mínimo 6 dígitos.");return}try{await auth.createUserWithEmailAndPassword(email,senha);mostrarApp()}catch(e){setText("erroLogin","Não deu pra criar. Esse e-mail já pode existir ou está inválido.")}}
+function sair(){auth.signOut()}
+function salvar(){if(!uidAtual)return;db.collection("usuarios").doc(uidAtual).set({lista:transacoes,cofrinhos:meusCofrinhos});render()}
 function adicionar(){
-  const desc = el("desc")?.value||""; const valor = parseFloat(el("valor")?.value||""); const categoria = el("categoria")?.value||""; const tipo = el("tipo")?.value||"saida";
-  if(!desc||!valor||!categoria){ alert("Preencha tudo!"); return; }
-  let hoje = new Date();
-  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
-  transacoes.push({desc, valor, categoria, tipo, data: dataHoje});
-
-  // MAPA: categoria da transação -> nome do cofrinho
-  const mapaCofrinho = {
-    "Fundo de Emergência": ["Fundo de Emergência"],
-    "Porquinho": ["Porquinho", "Cofrinho Geral"],
-    "Investimento": ["Investimento", "Investimentos"],
-    "Investimentos": ["Investimento", "Investimentos"]
-  };
-
-  if(typeof meusCofrinhos !== 'undefined'){
-    let nomesParaProcurar = mapaCofrinho[categoria] || [categoria];
-    let cof = meusCofrinhos.find(c => nomesParaProcurar.includes(c.nome));
-    if(cof){
-    if(tipo === 'saida') cof.valor = (Number(cof.valor)||0) + valor;
-    else cof.valor = (Number(cof.valor)||0) - valor;
-    } else {
-      console.log("Cofrinho não achado para:", categoria, meusCofrinhos);
-    }
-  }
-
-  if(el("desc")) el("desc").value=""; if(el("valor")) el("valor").value=""; 
-  if(el("categoria")) el("categoria").selectedIndex = 0;
-  salvar();
-  if(typeof salvarERenderizar === 'function') salvarERenderizar();
-  if(typeof atualizarGrafico === 'function') atualizarGrafico();
-  if(typeof renderizar === 'function') renderizar();
+  const desc=el("desc")?.value||"";const valor=parseFloat(el("valor")?.value||"");const categoria=el("categoria")?.value||"";const tipo=el("tipo")?.value||"saida";
+  if(!desc||!valor||!categoria){alert("Preencha tudo!");return}
+  let hoje=new Date();let dataHoje=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  transacoes.push({desc,valor,categoria,tipo,data:dataHoje});
+  const mapa={"Fundo de Emergência":["Fundo de Emergência"],"Porquinho":["Porquinho","Cofrinho Geral"],"Investimento":["Investimento","Investimentos"]};
+  let nomes=mapa[categoria]||[categoria];
+  let cof=meusCofrinhos.find(c=>nomes.includes(c.nome));
+  if(cof){if(tipo==='saida')cof.valor=(Number(cof.valor)||0)+valor;else cof.valor=(Number(cof.valor)||0)-valor}
+  if(el("desc"))el("desc").value="";if(el("valor"))el("valor").value="";
+  salvar();salvarERenderizar(false);atualizarGrafico();
 }
-function limpar(){ if(confirm("Apagar tudo?")){ transacoes=[]; salvar(); } }
-function excluir(i){
-  let t = transacoes[i];
-  if(!confirm("Excluir " + t.desc + "?")) return;
-  if(t.categoria && t.categoria.startsWith("Fundo: ")){
-    let nomeFundo = t.categoria.replace("Fundo: ", "");
-    let f = fundos.find(x => x.nome === nomeFundo);
-    if(f) f.valor -= Number(t.valor);
-  }
-  transacoes.splice(i, 1);
-  salvar();
-}
-function editar(i){
-  let t = transacoes[i];
-  el("desc").value = t.desc;
-  el("valor").value = t.valor;
-  el("categoria").value = t.categoria;
-  el("tipo").value = t.tipo;
-  if(t.categoria && t.categoria.startsWith("Fundo: ")){
-    let nomeFundo = t.categoria.replace("Fundo: ", "");
-    let f = fundos.find(x => x.nome === nomeFundo);
-    if(f) f.valor -= Number(t.valor);
-  }
-  transacoes.splice(i, 1);
-  salvar();
-  window.scrollTo({top: 0, behavior: "smooth"});
-  alert("Agora edite e salve de novo!");
-}
-function exportarCSV(){
-  let busca=normalizar(el("busca")?.value||"");
-  let mesFiltro = el("filtroMes")?.value || "todos";
-  let tipoFiltro = el("filtroTipo")?.value || "todos";
-  let linhas = [["Descricao","Valor","Categoria","Tipo","Data"]];
-  for(let t of transacoes){
-    if(tipoFiltro !== "todos" && t.tipo !== tipoFiltro) continue;
-    if(busca && !normalizar(t.desc).includes(busca) && !normalizar(t.categoria).includes(busca)) continue;
-    if(mesFiltro !== "todos" && !(t.data||"").startsWith(mesFiltro)) continue;
-    linhas.push([t.desc, Number(t.valor).toFixed(2), t.categoria, t.tipo, t.data||""]);
-  }
-  if(linhas.length === 1){ alert("Nada pra exportar com esse filtro!"); return; }
-  let csv = "\uFEFF" + linhas.map(l => l.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(";")).join("\n");
-  let blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "extrato-financeiro.csv";
-  a.click();
-}
-
-function importarCSV(event){
-  let arquivo = event.target.files[0];
-  if(!arquivo) return;
-  let leitor = new FileReader();
-  leitor.onload = function(e){
-    let texto = e.target.result.replace(/^\uFEFF/, "");
-    let linhas = texto.split("\n").filter(l => l.trim() !== "");
-    let novas = [];
-    for(let i=1; i<linhas.length; i++){
-      let partes = linhas[i].match(/(".*?"|[^";]+)(?=\s*;|\s*$)/g) || [];
-      let limparCampo = (s) => (s||"").replace(/^"|"$/g,"").replace(/""/g,'"').trim();
-      let desc = limparCampo(partes[0]);
-      let valor = parseFloat(limparCampo(partes[1]).replace(",","."));
-      let categoria = limparCampo(partes[2]) || "Outros";
-      let tipo = limparCampo(partes[3]) || "saida";
-      let data = limparCampo(partes[4]);
-      if(desc && valor) novas.push({desc, valor, categoria, tipo, data});
-    }
-    if(novas.length === 0){ alert("Não achei nenhuma transação válida nesse arquivo!"); return; }
-    if(confirm("Importar " + novas.length + " transações? Elas vão ser adicionadas às que já existem.")){
-      transacoes = transacoes.concat(novas);
-      salvar();
-      alert("Importado com sucesso! ✅ " + novas.length + " transações adicionadas.");
-    }
-    event.target.value = "";
-  };
-  leitor.readAsText(arquivo, "utf-8");
-}
+function limpar(){if(confirm("Apagar tudo?")){transacoes=[];salvar()}}
+function excluir(i){let t=transacoes[i];if(!confirm("Excluir "+t.desc+"?"))return;transacoes.splice(i,1);salvar()}
+function editar(i){let t=transacoes[i];el("desc").value=t.desc;el("valor").value=t.valor;el("categoria").value=t.categoria;el("tipo").value=t.tipo;transacoes.splice(i,1);salvar();window.scrollTo({top:0,behavior:"smooth"});alert("Agora edite e salve de novo!")}
+function exportarCSV(){let busca=normalizar(el("busca")?.value||"");let mes=el("filtroMes")?.value||"todos";let tipo=el("filtroTipo")?.value||"todos";let linhas=[["Descricao","Valor","Categoria","Tipo","Data"]];for(let t of transacoes){if(tipo!=="todos"&&t.tipo!==tipo)continue;if(busca&&!normalizar(t.desc).includes(busca)&&!normalizar(t.categoria).includes(busca))continue;if(mes!=="todos"&&!(t.data||"").startsWith(mes))continue;linhas.push([t.desc,Number(t.valor).toFixed(2),t.categoria,t.tipo,t.data||""])}if(linhas.length===1){alert("Nada pra exportar!");return}let csv="\uFEFF"+linhas.map(l=>l.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n");let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="extrato-financeiro.csv";a.click()}
+function importarCSV(event){let arquivo=event.target.files[0];if(!arquivo)return;let leitor=new FileReader();leitor.onload=function(e){let texto=e.target.result.replace(/^\uFEFF/,"");let linhas=texto.split("\n").filter(l=>l.trim()!=="");let novas=[];for(let i=1;i<linhas.length;i++){let partes=linhas[i].match(/(".*?"|[^";]+)(?=\s*;|\s*$)/g)||[];let limpar=(s)=>(s||"").replace(/^"|"$/g,"").replace(/""/g,'"').trim();let desc=limpar(partes[0]);let valor=parseFloat(limpar(partes[1]).replace(",","."));let categoria=limpar(partes[2])||"Outros";let tipo=limpar(partes[3])||"saida";let data=limpar(partes[4]);if(desc&&valor)novas.push({desc,valor,categoria,tipo,data})}if(novas.length===0){alert("Nenhuma transação válida!");return}if(confirm("Importar "+novas.length+" transações?")){transacoes=transacoes.concat(novas);salvar();alert("Importado! "+novas.length+" adicionadas.")}event.target.value=""};leitor.readAsText(arquivo,"utf-8")}
 
 async function perguntar(){
-  const input = el("pergunta"); const chat = el("chat");
-  if(!input || !chat) return;
-  const pergunta = input.value.trim(); if(!pergunta) return;
-  chat.innerHTML += '<div class="msg msg-user">' + pergunta.replace(/</g,"&lt;") + '</div>'; input.value = "";
-  chat.innerHTML += '<div class="msg msg-ia" id="pensando">Gemini pensando...</div>'; chat.scrollTop = chat.scrollHeight;
-  let resumo = transacoes.map(t => t.tipo + ": " + t.desc + " - R$ " + t.valor + " - categoria " + t.categoria).join("\n");
-  let entradas = transacoes.filter(t=>t.tipo==="entrada").reduce((a,b)=>a+b.valor,0);
-  let saidas = transacoes.filter(t=>t.tipo==="saida").reduce((a,b)=>a+b.valor,0);
-  let prompt = "Você é um assistente financeiro pessoal brasileiro, simpático e direto. Responda em português, curta, no máximo 5 linhas, com emojis. Entradas R$ "+entradas+". Saídas R$ "+saidas+". Saldo R$ "+(entradas-saidas)+". Transações:\n"+resumo+"\n\nPergunta: "+pergunta;
-  const GROQ_KEY = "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";
-let textoFinal = "";
-try {
-  const pens = el("pensando");
-  if(pens) pens.innerText = "Llama pensando...";
-  const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + GROQ_KEY,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      model: "openai/gpt-oss-120b",
-      messages: [{ role: "user", content: prompt }],
-      temperature: 0.3
-    })
-  });
-  const data = await resp.json();
-  if(data?.choices?.[0]?.message?.content) textoFinal = data.choices[0].message.content;
-} catch(e) {}
-  textoFinal = (textoFinal||"").replace(/\*\*/g,"").replace(/\*/g,"");
-  if(!textoFinal) textoFinal = "A IA tá lotada agora. Espera 30 seg e pergunta de novo!";
-  const p = el("pensando"); if(p) p.remove();
-  chat.innerHTML += '<div class="msg msg-ia">'+textoFinal.replace(/</g,"&lt;")+'</div>'; chat.scrollTop = chat.scrollHeight;
+  const input=el("pergunta");const chat=el("chat");if(!input||!chat)return;
+  const pergunta=input.value.trim();if(!pergunta)return;
+  chat.innerHTML+='<div class="msg msg-user">'+pergunta.replace(/</g,"&lt;")+'</div>';input.value="";
+  chat.innerHTML+='<div class="msg msg-ia" id="pensando">IA pensando...</div>';chat.scrollTop=chat.scrollHeight;
+  let resumo=transacoes.map(t=>t.tipo+": "+t.desc+" - R$ "+t.valor+" - "+t.categoria).join("\n");
+  let entradas=transacoes.filter(t=>t.tipo==="entrada").reduce((a,b)=>a+b.valor,0);
+  let saidas=transacoes.filter(t=>t.tipo==="saida").reduce((a,b)=>a+b.valor,0);
+  let prompt="Você é um assistente financeiro brasileiro, direto, em português, máx 5 linhas. Entradas R$ "+entradas+". Saídas R$ "+saidas+". Saldo R$ "+(entradas-saidas)+". Transações:\n"+resumo+"\nPergunta: "+pergunta;
+  let textoFinal="";
+  try{
+    const resp=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+GROQ_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"user",content:prompt}],temperature:0.3})});
+    const data=await resp.json();if(data?.choices?.[0]?.message?.content)textoFinal=data.choices[0].message.content;
+  }catch(e){}
+  textoFinal=(textoFinal||"").replace(/\*\*/g,"").replace(/\*/g,"");
+  if(!textoFinal)textoFinal="A IA tá lotada agora. Espera 30 seg e pergunta de novo!";
+  const p=el("pensando");if(p)p.remove();
+  chat.innerHTML+='<div class="msg msg-ia">'+textoFinal.replace(/</g,"&lt;")+'</div>';chat.scrollTop=chat.scrollHeight;
 }
+function abrirIA(){const b=el("boxIA");b.style.display=(b.style.display==='none'||b.style.display==='')?'block':'none'}
 
-let meuGrafico=null;
-const CORES=["#22c55e","#3b82f6","#f59e0b","#ef4444","#a855f7","#ec4899","#14b8a6","#f97316"];
+let meuGrafico=null;const CORES=["#00D4FF","#3B82F6","#F59E0B","#EF4444","#A855F7","#EC4899","#14B8A6","#F97316"];
 function atualizarGrafico(){
-  let porCat={}; for(let t of transacoes){ if(t.tipo==="saida"){ porCat[t.categoria]=(porCat[t.categoria]||0)+(Number(t.valor)||0); } }
-  let labels=Object.keys(porCat); let valores=Object.values(porCat);
-  let canvas=el("grafico");
-  const semEl = el("semDados"); if(semEl) semEl.style.display = labels.length ? "none" : "block";
-  if(canvas) canvas.style.display = labels.length ? "block" : "none";
-  if(meuGrafico){ meuGrafico.destroy(); meuGrafico=null; }
-  // CORRIGIDO: tirava a } extra e o legendaHTML que não existia
-  const legEl = el("legenda"); if(legEl) legEl.innerHTML = "";
-  if(!canvas || labels.length===0) return;
-  meuGrafico=new Chart(canvas,{ type:"doughnut", data:{ labels:labels, datasets:[{ data:valores, backgroundColor:CORES, borderWidth:0 }] }, options:{ plugins:{ legend:{ display:false } }, cutout:"65%" } });
-  let total=valores.reduce((a,b)=>a+b,0); let htmlLeg="";
-  for(let i=0;i<labels.length;i++){ let pct= total>0 ? ((valores[i]/total)*100).toFixed(0) : 0; htmlLeg += '<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+Number(valores[i]).toFixed(0)+' ('+pct+'%)</span>'; }
-  if(legEl) legEl.innerHTML = htmlLeg;
-  verificarAlerta();
+  let porCat={};for(let t of transacoes){if(t.tipo==="saida"){porCat[t.categoria]=(porCat[t.categoria]||0)+(Number(t.valor)||0)}}
+  let labels=Object.keys(porCat);let valores=Object.values(porCat);
+  let canvas=el("grafico");const sem=el("semDados");if(sem)sem.style.display=labels.length?"none":"block";
+  if(canvas)canvas.style.display=labels.length?"block":"none";
+  if(meuGrafico){meuGrafico.destroy();meuGrafico=null}
+  const leg=el("legenda");if(leg)leg.innerHTML="";
+  if(!canvas||labels.length===0)return;
+  meuGrafico=new Chart(canvas,{type:"doughnut",data:{labels:labels,datasets:[{data:valores,backgroundColor:CORES,borderWidth:0}]},options:{plugins:{legend:{display:false}},cutout:"65%"}});
+  let total=valores.reduce((a,b)=>a+b,0);let html="";
+  for(let i=0;i<labels.length;i++){let pct=total>0?((valores[i]/total)*100).toFixed(0):0;html+='<span><i class="bolinha" style="background:'+CORES[i%CORES.length]+'"></i>'+labels[i]+' - R$ '+Number(valores[i]).toFixed(0)+' ('+pct+'%)</span>'}
+  if(leg)leg.innerHTML=html;verificarAlerta();
 }
 function render(){
-  let e=0,s=0; for(let t of transacoes){ if(t.tipo==="entrada") e+=Number(t.valor)||0; else s+=Number(t.valor)||0; }
-  setText("saldo", "R$ "+(e-s).toFixed(2));
-  setText("entradas", "R$ "+e.toFixed(2));
-  setText("saidas", "R$ "+s.toFixed(2));
-
-  let busca=normalizar(el("busca")?.value||"");
-  let mesFiltro = el("filtroMes")?.value || "todos";
-  let tipoFiltro = el("filtroTipo")?.value || "todos";
-  let html="";
-  let qtd=0, totalFiltro=0;
-
-  // Mostra do mais novo pro mais antigo
-  for(let idx = transacoes.length - 1; idx >= 0; idx--){
-  let t = transacoes[idx];
-  if(tipoFiltro !== "todos" && t.tipo !== tipoFiltro) continue;
-  if(busca && !normalizar(t.desc).includes(busca) && !normalizar(t.categoria).includes(busca)) continue;
-  if(mesFiltro !== "todos"){
-    let dataT = t.data || "";
-    if(!dataT.startsWith(mesFiltro)) continue;
-  }
-  qtd++; totalFiltro += Number(t.valor)||0;
-  let dataMostra = t.data ? " • " + t.data.split("-").reverse().join("/") : "";
-  html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94a3b8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><div style="text-align:right"><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Math.abs(Number(t.valor)).toFixed(2)+'</b><br><button onclick="editar('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#3b82f6;">✏️ Editar</button> <button onclick="excluir('+idx+')" style="width:auto; padding:4px 8px; font-size:12px; margin-top:6px; background:#ef4444;">🗑️</button></div></div>';
+  let e=0,s=0;for(let t of transacoes){if(t.tipo==="entrada")e+=Number(t.valor)||0;else s+=Number(t.valor)||0}
+  setText("saldo","R$ "+(e-s).toFixed(2));setText("entradas","R$ "+e.toFixed(2));setText("saidas","R$ "+s.toFixed(2));
+  let busca=normalizar(el("busca")?.value||"");let mes=el("filtroMes")?.value||"todos";let tipo=el("filtroTipo")?.value||"todos";
+  let html="";let qtd=0,totalFiltro=0;
+  for(let idx=transacoes.length-1;idx>=0;idx--){let t=transacoes[idx];if(tipo!=="todos"&&t.tipo!==tipo)continue;if(busca&&!normalizar(t.desc).includes(busca)&&!normalizar(t.categoria).includes(busca))continue;if(mes!=="todos"&&!(t.data||"").startsWith(mes))continue;qtd++;totalFiltro+=Number(t.valor)||0;let dataMostra=t.data?" • "+t.data.split("-").reverse().join("/"):"";html+='<div class="item"><span>'+String(t.desc).replace(/</g,"&lt;")+'<br><small style="color:#94A3B8">'+String(t.categoria).replace(/</g,"&lt;")+dataMostra+'</small></span><div style="text-align:right"><b class="'+(t.tipo==='entrada'?'entrada':'saida')+'">'+(t.tipo==='entrada'?'+':'-')+' R$ '+Math.abs(Number(t.valor)).toFixed(2)+'</b><br><button onclick="editar('+idx+')" style="width:auto;padding:4px 8px;font-size:12px;margin-top:6px;background:#3B82F6;color:#fff">Editar</button> <button onclick="excluir('+idx+')" style="width:auto;padding:4px 8px;font-size:12px;margin-top:6px;background:#EF4444;color:#fff">X</button></div></div>'}
+  setHTML("lista",html);setText("totalFiltrado",qtd+" resultado(s) • Total: R$ "+totalFiltro.toFixed(2));
+  atualizarGrafico();verificarAlerta();atualizarMeta();preverSaldo();
 }
-  setHTML("lista", html);
-  setText("totalFiltrado", qtd + " resultado(s) • Total filtrado: R$ " + totalFiltro.toFixed(2));
-  atualizarGrafico();
-  verificarAlerta();
-  atualizarMeta();
-  preverSaldo();
-}
-function salvarMeta(){
-  let valor = Number(document.getElementById("inputMeta").value);
-  if(!valor) return;
-  localStorage.setItem("metaMes", valor);
-  atualizarMeta();
-}
-
+function salvarMeta(){let v=Number(el("inputMeta").value);if(!v)return;localStorage.setItem("metaMes",v);atualizarMeta()}
 function atualizarMeta(){
-  let meta = Number(localStorage.getItem("metaMes") || 0);
-let total = 0;
-transacoes.forEach(t => {
-  if(t.tipo === "saida" || t.tipo === "despesa") total += Number(t.valor || 0);
-});
-
-  if(!meta) {
-    document.getElementById("textoMeta").innerText = "Defina sua meta do mês acima.";
-    return;
-  }
-
-  let perc = Math.round((total / meta) * 100);
-  document.getElementById("textoMeta").innerText = "Você gastou R$ " + total.toFixed(2) + " de R$ " + meta.toFixed(2) + " (" + perc + "%)";
-  document.getElementById("barraMeta").style.width = Math.min(perc, 100) + "%";
-
-  let alerta = document.getElementById("alertaMeta");
-  let barra = document.getElementById("barraMeta");
-
-  if(perc >= 100){
-    alerta.innerText = "🚨 Você atingiu 100% da sua meta!";
-    alerta.style.color = "#e74c3c";
-    barra.style.background = "#e74c3c";
-  } else if(perc >= 70){
-    alerta.innerText = "⚠️ Atenção: você já atingiu " + perc + "% da sua meta!";
-    alerta.style.color = "#f39c12";
-    barra.style.background = "#f39c12";
-  } else {
-    alerta.innerText = "✅ Dentro da meta";
-    alerta.style.color = "#2ecc71";
-    barra.style.background = "#2ecc71";
-  }
-  document.getElementById("inputMeta").value = meta;
+  let meta=Number(localStorage.getItem("metaMes")||0);let total=0;transacoes.forEach(t=>{if(t.tipo==="saida")total+=Number(t.valor||0)});
+  if(!meta){setText("textoMeta","Defina sua meta do mês acima.");return}
+  let perc=Math.round((total/meta)*100);setText("textoMeta","Você gastou R$ "+total.toFixed(2)+" de R$ "+meta.toFixed(2)+" ("+perc+"%)");
+  el("barraMeta").style.width=Math.min(perc,100)+"%";let alerta=el("alertaMeta");let barra=el("barraMeta");
+  if(perc>=100){alerta.innerText="Você atingiu 100% da sua meta!";alerta.style.color="#FF4D6D";barra.style.background="#FF4D6D"}
+  else if(perc>=70){alerta.innerText="Atenção: você já atingiu "+perc+"% da sua meta!";alerta.style.color="#F59E0B";barra.style.background="#F59E0B"}
+  else{alerta.innerText="Dentro da meta";alerta.style.color="#00D4FF";barra.style.background="#00D4FF"}
+  el("inputMeta").value=meta;
 }
-
 atualizarMeta();
-let salvo = localStorage.getItem('meusCofrinhos');
-
-let meusCofrinhos;
-if (salvo) {
-  meusCofrinhos = JSON.parse(salvo);
-} else {
-  // PRIMEIRA VEZ ABRINDO O APP - JÁ VEM COM 3 PRONTOS
-  meusCofrinhos = [
-    { nome: 'Fundo de Emergência', meta: 1000, emoji: '🚨', valor: 0 },
-    { nome: 'Investimentos', meta: 2000, emoji: '📈', valor: 0 },
-    { nome: 'Cofrinho Geral', meta: 500, emoji: '🐷', valor: 0 }
-  ];
-  localStorage.setItem('meusCofrinhos', JSON.stringify(meusCofrinhos));
+function criarCofrinho(){let nome=el("nome-cofrinho").value;let meta=parseFloat(el("meta-cofrinho").value);let emoji=el("emoji-cofrinho").value||'🐷';if(!nome||!meta){alert('Preenche o nome e a meta!');return}meusCofrinhos.push({nome,meta,emoji,valor:0});salvarERenderizar(true);el("nome-cofrinho").value='';el("meta-cofrinho").value='';el("emoji-cofrinho").value=''}
+function adicionarValor(index){
+  let valor=parseFloat(prompt('Quanto quer guardar?'));if(!valor||valor<=0)return;
+  meusCofrinhos[index].valor+=valor;
+  let nome=meusCofrinhos[index].nome;let cat=nome;if(nome==='Cofrinho Geral')cat='Porquinho';if(nome==='Investimentos')cat='Investimento';
+  let hoje=new Date();let data=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  transacoes.push({desc:'Guardar em '+nome,valor:valor,categoria:cat,tipo:'saida',data:data});
+  salvarERenderizar(true);salvar();atualizarGrafico();
 }
-
-function criarCofrinho() {
-  let nome = document.getElementById('nome-cofrinho').value;
-  let meta = parseFloat(document.getElementById('meta-cofrinho').value);
-  let emoji = document.getElementById('emoji-cofrinho').value || '🐷';
-
-  if (!nome || !meta) { alert('Preenche o nome e a meta!'); return; }
-
-  meusCofrinhos.push({ nome, meta, emoji, valor: 0 });
-  salvarERenderizar();
-
-  document.getElementById('nome-cofrinho').value = '';
-  document.getElementById('meta-cofrinho').value = '';
-  document.getElementById('emoji-cofrinho').value = '';
+function tirarValor(index){
+  let valor=parseFloat(prompt('Quanto quer resgatar?'));if(!valor||valor<=0)return;
+  meusCofrinhos[index].valor-=valor;if(meusCofrinhos[index].valor<0)meusCofrinhos[index].valor=0;
+  // CORRIGIDO: agora volta como entrada, não como saída negativa
+  let nome=meusCofrinhos[index].nome;let cat=nome;if(nome==='Cofrinho Geral')cat='Porquinho';if(nome==='Investimentos')cat='Investimento';
+  let hoje=new Date();let data=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  transacoes.push({desc:'Resgatar de '+nome,valor:valor,categoria:cat,tipo:'entrada',data:data});
+  salvarERenderizar(true);salvar();atualizarGrafico();
 }
-
-function adicionarValor(index) {
-  let valor = parseFloat(prompt('Quanto quer guardar?'));
-  if (!valor || valor <= 0) return;
-  meusCofrinhos[index].valor += valor;
-
-  // Cria transação pra aparecer no gráfico também
-  let nomeCofrinho = meusCofrinhos[index].nome;
-  // Converte nome do cofrinho pra categoria do gráfico
-  let categoriaGrafico = nomeCofrinho;
-  if(nomeCofrinho === 'Cofrinho Geral') categoriaGrafico = 'Porquinho';
-  if(nomeCofrinho === 'Investimentos') categoriaGrafico = 'Investimento';
-
-  let hoje = new Date();
-  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
-  transacoes.push({desc: 'Guardar em ' + nomeCofrinho, valor: valor, categoria: categoriaGrafico, tipo: 'saida', data: dataHoje});
-
-  salvarERenderizar();
-  if(typeof salvar === 'function') salvar();
-  if(typeof atualizarGrafico === 'function') atualizarGrafico();
-}
-
-function tirarValor(index) {
-  let valor = parseFloat(prompt('Quanto quer resgatar?'));
-  if (!valor || valor <= 0) return;
-  meusCofrinhos[index].valor -= valor;
-  if (meusCofrinhos[index].valor < 0) meusCofrinhos[index].valor = 0;
-
-  // Cria transação pra aparecer no gráfico também (como entrada, dinheiro voltando)
-  let nomeCofrinho = meusCofrinhos[index].nome;
-  let categoriaGrafico = nomeCofrinho;
-  if(nomeCofrinho === 'Cofrinho Geral') categoriaGrafico = 'Porquinho';
-  if(nomeCofrinho === 'Investimentos') categoriaGrafico = 'Investimento';
-
-  let hoje = new Date();
-  let dataHoje = hoje.getFullYear() + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
-transacoes.push({desc: 'Resgatar de ' + nomeCofrinho, valor: -valor, categoria: categoriaGrafico, tipo: 'saida', data: dataHoje});
-  salvarERenderizar();
-  if(typeof salvar === 'function') salvar();
-  if(typeof atualizarGrafico === 'function') atualizarGrafico();
-}
-
-function excluirCofrinho(index) {
-  if (confirm('Excluir esse cofrinho?')) {
-    meusCofrinhos.splice(index, 1);
-    salvarERenderizar();
-  }
-}
-
-function salvarERenderizar() {
-  localStorage.setItem('meusCofrinhos', JSON.stringify(meusCofrinhos));
-  let lista = document.getElementById('lista-cofrinhos');
-  lista.innerHTML = '';
-
-  meusCofrinhos.forEach((c, i) => {
-    let pct = Math.min((c.valor / c.meta) * 100, 100);
-    lista.innerHTML += `
-    <div style="background:#ffffff; padding:15px; border-radius:12px; margin-bottom:12px;">
-      <div style="display:flex; justify-content:space-between;">
-        <b>${c.emoji} ${c.nome}</b>
-        <span style="color:#ef4444; cursor:pointer;" onclick="excluirCofrinho(${i})">🗑️</span>
-      </div>
-      <div style="font-size:13px; margin:5px 0;">R$ ${c.valor.toFixed(2)} de R$ ${c.meta.toFixed(2)} - ${pct.toFixed(0)}%</div>
-      <div style="background:#333; height:10px; border-radius:10px; margin:8px 0;">
-        <div style="background:#22c55e; height:10px; width:${pct}%; border-radius:10px;"></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button onclick="adicionarValor(${i})" style="flex:1; padding:10px; background:#22c55e; border:none; border-radius:8px; color:white; font-weight:700;">+ Guardar</button>
-        <button onclick="tirarValor(${i})" style="flex:1; padding:10px; background:#444; border:none; border-radius:8px; color:white;">- Resgatar</button>
-      </div>
-    </div>`;
+function excluirCofrinho(index){if(confirm('Excluir esse cofrinho?')){meusCofrinhos.splice(index,1);salvarERenderizar(true)}}
+function salvarERenderizar(salvarNuvem=true){
+  localStorage.setItem('meusCofrinhos',JSON.stringify(meusCofrinhos));
+  if(salvarNuvem&&uidAtual){db.collection("usuarios").doc(uidAtual).set({lista:transacoes,cofrinhos:meusCofrinhos},{merge:true})}
+  let lista=el('lista-cofrinhos');if(!lista)return;lista.innerHTML='';
+  meusCofrinhos.forEach((c,i)=>{
+    let pct=Math.min((c.valor/c.meta)*100,100);
+    lista.innerHTML+=`<div style="background:#111;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #222"><div style="display:flex;justify-content:space-between"><b>${c.emoji} ${c.nome}</b><span style="color:#FF4D6D;cursor:pointer" onclick="excluirCofrinho(${i})">X</span></div><div style="font-size:13px;margin:5px 0">R$ ${c.valor.toFixed(2)} de R$ ${c.meta.toFixed(2)} - ${pct.toFixed(0)}%</div><div style="background:#333;height:10px;border-radius:10px;margin:8px 0"><div style="background:#00D4FF;height:10px;width:${pct}%;border-radius:10px"></div></div><div style="display:flex;gap:8px"><button onclick="adicionarValor(${i})" style="flex:1">+ Guardar</button><button onclick="tirarValor(${i})" style="flex:1;background:#333;color:#fff">- Resgatar</button></div></div>`;
   });
 }
-
-salvarERenderizar();
-</script>
-<button id="btnIA" onclick="abrirIA()" style="display:none; position:fixed; bottom:20px; right:20px; width:60px; height:60px; border-radius:50%; font-size:28px; border:none; cursor:pointer; background:#6366f1; color:#fff; box-shadow:0 4px 15px rgba(0,0,0,.4); z-index:999;">🤖</button>
-  <div class="box" id="boxIA" style="display:none; position:fixed; bottom:90px; right:20px; width:300px; max-width:calc(100vw - 40px); z-index:99999; box-shadow:0 4px 20px rgba(0,0,0,.4); background:#fff;">
-  <h3>🤖 Pergunte pra IA</h3>
-  <input id="perguntaIA" placeholder="Ex: quanto gastei com lanche?" style="width:100%; margin-bottom:8px;">
-  <button onclick="perguntarIA()" style="width:100%;">Perguntar</button>
-  <div id="respostaIA" style="margin-top:10px;"></div>
-</div>
-<script>
-function abrirIA(){
-  const box = document.getElementById('boxIA');
-  box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
-}
-</script>
-<script>
-function perguntarIA(){
-  const pergunta = document.getElementById('perguntaIA').value.toLowerCase();
-  const resp = document.getElementById('respostaIA');
-
-  // lê as categorias direto da tela: ex "Lazer - R$ 111"
-  const texto = document.body.innerText;
-  const regex = /([A-Za-zÀ-ú ]+)\s*-\s*R\$\s*([\d.,]+)/g;
-  let m, cats = [];
-  while((m = regex.exec(texto)) !== null){
-    cats.push({nome: m[1].trim(), valor: parseFloat(m[2].replace('.','').replace(',','.'))});
-  }
-  // tira duplicados, fica só com o último de cada categoria
-  let mapa = {};
-  cats.forEach(c => mapa[c.nome.toLowerCase()] = c.valor);
-
-  if(pergunta.includes('onde') || pergunta.includes('mais')){
-    let maior = '', maiorVal = 0;
-    for(let k in mapa){ if(mapa[k] > maiorVal){ maiorVal = mapa[k]; maior = k; } }
-    resp.innerHTML = maior ? `Você gastou mais com <b>${maior}</b>: <b>R$ ${maiorVal.toFixed(2)}</b>` : 'Não achei categorias na tela.';
-    return;
-  }
-  // quanto gastei com X
-  for(let k in mapa){
-    if(pergunta.includes(k)){
-      resp.innerHTML = `Você gastou <b>R$ ${mapa[k].toFixed(2)}</b> com <b>${k}</b>.`;
-      return;
-    }
-  }
-  resp.innerHTML = 'Pergunta ex: "onde gastei mais?" ou "quanto gastei com lazer?"';
-}
-</script>
+salvarERenderizar(false);
 </script>
 </body>
 </html>
