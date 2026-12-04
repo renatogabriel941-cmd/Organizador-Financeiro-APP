@@ -94,6 +94,30 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#00D4FF;fo
       <div class="card"><small>Entradas</small><b id="entradas" style="color:#00D4FF">R$ 0</b></div>
       <div class="card"><small>Saídas</small><b id="saidas" style="color:#FF4D6D">R$ 0</b></div>
     </div>
+    <!-- RESUMO COFRINHOS -->
+<div class="box" style="margin-top:14px;padding:14px">
+  <div style="font-size:14px;font-weight:800;margin-bottom:10px">🐷 Resumo Cofrinhos</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+    <div style="background:#1A1A1A;padding:12px;border-radius:12px;border:1px solid #222">
+      <div style="font-size:20px">🚨</div>
+      <div style="font-size:11px;color:#94A3B8;margin:4px 0">Reserva Emergência</div>
+      <b id="resumo-emergencia" style="color:#00D4FF;font-size:15px">R$ 0</b>
+    </div>
+    <div style="background:#1A1A1A;padding:12px;border-radius:12px;border:1px solid #222">
+      <div style="font-size:20px">📈</div>
+      <div style="font-size:11px;color:#94A3B8;margin:4px 0">Investimentos</div>
+      <b id="resumo-investimentos" style="color:#00D4FF;font-size:15px">R$ 0</b>
+    </div>
+    <div style="background:#1A1A1A;padding:12px;border-radius:12px;border:1px solid #222">
+      <div style="font-size:20px">🐷</div>
+      <div style="font-size:11px;color:#94A3B8;margin:4px 0">Porquinho Geral</div>
+      <b id="resumo-porquinho" style="color:#00D4FF;font-size:15px">R$ 0</b>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:10px;font-size:13px;color:#94A3B8">
+    Total guardado: <b id="resumo-total" style="color:#fff">R$ 0</b>
+  </div>
+</div>
 
     <div style="margin-top:20px">
       <div style="font-size:18px;font-weight:800;margin-bottom:10px">Meus Cofrinhos</div>
@@ -296,9 +320,24 @@ function tirarValor(index){
   salvarERenderizar(true);salvar();atualizarGrafico();
 }
 function excluirCofrinho(index){if(confirm('Excluir esse cofrinho?')){meusCofrinhos.splice(index,1);salvarERenderizar(true)}}
+function atualizarResumoCofrinhos(){
+  let emerg = meusCofrinhos.find(c => c.nome === 'Fundo de Emergência');
+  let invest = meusCofrinhos.find(c => c.nome === 'Investimentos');
+  let porq = meusCofrinhos.find(c => c.nome === 'Cofrinho Geral');
+
+  let v1 = emerg ? Number(emerg.valor||0) : 0;
+  let v2 = invest ? Number(invest.valor||0) : 0;
+  let v3 = porq ? Number(porq.valor||0) : 0;
+
+  setText("resumo-emergencia", "R$ " + v1.toFixed(2));
+  setText("resumo-investimentos", "R$ " + v2.toFixed(2));
+  setText("resumo-porquinho", "R$ " + v3.toFixed(2));
+  setText("resumo-total", "R$ " + (v1+v2+v3).toFixed(2));
+}
 function salvarERenderizar(salvarNuvem=true){
   localStorage.setItem('meusCofrinhos',JSON.stringify(meusCofrinhos));
   if(salvarNuvem&&uidAtual){db.collection("usuarios").doc(uidAtual).set({lista:transacoes,cofrinhos:meusCofrinhos},{merge:true})}
+  atualizarResumoCofrinhos();
   let lista=el('lista-cofrinhos');if(!lista)return;lista.innerHTML='';
   meusCofrinhos.forEach((c,i)=>{
     let pct=Math.min((c.valor/c.meta)*100,100);
